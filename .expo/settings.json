@@ -1,0 +1,10 @@
+{
+  "urlRandomness": "Bj-LsTI",
+  "dev": true,
+  "minify": false,
+  "https": false,
+  "scheme": null,
+  "hostType": "lan",
+  "lanType": "ip",
+  "devClient": false
+}

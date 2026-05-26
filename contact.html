@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — FLEUR HAVEN</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="toast.js"></script>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <section id="Header">
+      <a href="#"><img src="IMAGES/Logo/Logo.png" class="Logo" /></a>
+      <div class="header-icons">
+        <div class="account-dropdown-wrap" id="accountDropdownWrap">
+          <a href="Account.html" class="account-icon" id="accountDropdownBtn">
+            <i class="fa-solid fa-user"></i>
+          </a>
+          <div class="account-dropdown-panel" id="accountDropdownPanel"></div>
+        </div>
+        <a href="Cart.html" class="bag-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </a>
+        <!-- Hamburger moved here -->
+        <i id="hamburger" class="fas fa-bars"></i>
+      </div>
+      <div>
+        <ul id="navbar">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="Shop.html">SHOP</a></li>
+          <li><a href="About.html">ABOUT</a></li>
+          <li><a class="active" href="Contact.html">CONTACT</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT HERO + DETAILS -->
+    <section id="ContactHero">
+      <div class="contact-hero-text">
+        <span class="eyebrow reveal">We'd Love to Hear From You</span>
+        <h1 class="reveal">Get in<br />Touch</h1>
+        <p class="reveal">
+          Whether you have a question about an order, need help choosing the
+          perfect arrangement, or simply want to say hello our team is here for
+          you.
+        </p>
+      </div>
+      <div class="contact-cards">
+        <div class="contact-card reveal">
+          <div class="contact-card-icon"><i class="fa-solid fa-phone"></i></div>
+          <div class="contact-card-text">
+            <h4>Call Us</h4>
+            <a href="tel:+639123456789">+63 912 345 6789</a><br />
+            <p>Mon – Sat, 8:00 AM – 8:00 PM</p>
+          </div>
+        </div>
+        <div class="contact-card reveal">
+          <div class="contact-card-icon">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div class="contact-card-text">
+            <h4>Email Us</h4>
+            <a href="mailto:hello@fleurhaven.ph">hello@fleurhaven.ph</a><br />
+            <p>We reply within 24 hours</p>
+          </div>
+        </div>
+        <div class="contact-card reveal">
+          <div class="contact-card-icon">
+            <i class="fa-brands fa-facebook-messenger"></i>
+          </div>
+          <div class="contact-card-text">
+            <h4>Message Us</h4>
+            <a href="#">@FleurHavenPH on Facebook</a><br />
+            <p>Fastest response — usually within the hour</p>
+          </div>
+        </div>
+        <div class="contact-card reveal">
+          <div class="contact-card-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div class="contact-card-text">
+            <h4>Visit Our Studio</h4>
+            <p>123 Bloom Street, Makati City<br />Metro Manila, Philippines</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="FAQ">
+      <span class="eyebrow reveal">Common Questions</span>
+      <h2 class="reveal">Frequently Asked</h2>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h5>Do you offer same-day delivery?</h5>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Yes! We offer same-day delivery across Metro Manila for orders
+              placed before 12:00 PM. For provincial deliveries, we recommend
+              ordering at least 2 days in advance to ensure your blooms arrive
+              in perfect condition.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h5>How long do your flowers last?</h5>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Our blooms are carefully conditioned and selected for longevity —
+              most arrangements last up to 7 days with proper care. We include
+              care instructions with every order so your flowers stay fresh and
+              beautiful for as long as possible.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h5>Can I request a custom arrangement?</h5>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Absolutely. We love creating bespoke arrangements for weddings,
+              events, and personal occasions. Simply fill out the contact form
+              above with your vision and budget, and our florists will curate
+              something uniquely yours.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h5>What payment methods do you accept?</h5>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            <p>
+              We accept GCash, Maya, Visa, Mastercard, BPI online banking, and
+              Apple Pay. All transactions are secured and processed safely for
+              your peace of mind.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h5>Do you deliver on weekends and holidays?</h5>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Yes! We operate 7 days a week, including weekends and most
+              Philippine public holidays. Holiday slots tend to fill quickly, so
+              we recommend ordering early for Valentine's Day, Mother's Day, and
+              the Christmas season.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="Footer">
+      <div class="footer-logo">
+        <img src="IMAGES/Logo/Logo.png" class="footer-logo-img" />
+      </div>
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Shop.html">Shop</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+      <div class="footer-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 - All Rights Reserved Fleur Haven</p>
+      </div>
+    </footer>
+
+    <script>
+      // Scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add("visible"), i * 80);
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      reveals.forEach((el) => observer.observe(el));
+
+      // FAQ accordion
+      function toggleFaq(questionEl) {
+        const item = questionEl.parentElement;
+        const isOpen = item.classList.contains("open");
+        document
+          .querySelectorAll(".faq-item.open")
+          .forEach((el) => el.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      }
+
+      // Form submit
+      function handleSubmit() {
+        const first = document.getElementById("firstName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+        if (!first || !email || !message) {
+          fleurToast(
+            "Please fill in your name, email, and message.",
+            "warning",
+          );
+          return;
+        }
+        document.getElementById("theForm").style.display = "none";
+        document.getElementById("formSuccess").style.display = "block";
+      }
+    </script>
+    <script src="fleur-data.js"></script>
+    <script src="cart.js"></script>
+    <script src="account-dropdown.js"></script>
+
+    <script>
+      function showValidationMessage(message) {
+        alert(message);
+      }
+
+      function allowLettersOnly(input, message) {
+        input.addEventListener("input", function () {
+          const cleaned = this.value.replace(/[^a-zA-Z\s]/g, "");
+          if (cleaned !== this.value) {
+            this.value = cleaned;
+            showValidationMessage(message || "Invalid input. Letters only.");
+          }
+        });
+      }
+
+      function validatePhoneInput(input) {
+        input.addEventListener("input", function () {
+          let cleaned = this.value.replace(/\D/g, "");
+          if (cleaned !== this.value) {
+            showValidationMessage("Phone number should contain numbers only.");
+          }
+          if (cleaned.length > 11) {
+            cleaned = cleaned.slice(0, 11);
+            showValidationMessage(
+              "Phone number must be exactly 11 digits only.",
+            );
+          }
+          this.value = cleaned;
+        });
+
+        input.addEventListener("blur", function () {
+          if (this.value && this.value.length !== 11) {
+            showValidationMessage(
+              "Phone number must contain exactly 11 digits.",
+            );
+          }
+        });
+      }
+
+      function validateEmailInput(input) {
+        input.addEventListener("blur", function () {
+          const value = this.value.trim();
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (value && !emailPattern.test(value)) {
+            showValidationMessage("Please enter a valid email address.");
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        ["signupFirst", "signupLast", "firstName"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el)
+            allowLettersOnly(
+              el,
+              "Invalid input. Names should contain letters only.",
+            );
+        });
+
+        ["signupPhone", "addrPhone", "fieldPhone"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) validatePhoneInput(el);
+        });
+
+        ["signupEmail", "fieldEmail", "email"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) validateEmailInput(el);
+        });
+      });
+    </script>
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const navbar = document.getElementById("navbar");
+
+      hamburger.addEventListener("click", () => {
+        navbar.classList.toggle("open");
+        hamburger.classList.toggle("fa-bars");
+        hamburger.classList.toggle("fa-xmark");
+      });
+
+      // Optional: close navbar when a link is clicked
+      navbar.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navbar.classList.remove("open");
+        });
+      });
+    </script>
+  </body>
+</html>

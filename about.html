@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — FLEUR HAVEN</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="toast.js"></script>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <section id="Header">
+      <a href="#"><img src="IMAGES/Logo/Logo.png" class="Logo" /></a>
+      <div class="header-icons">
+        <div class="account-dropdown-wrap" id="accountDropdownWrap">
+          <a href="Account.html" class="account-icon" id="accountDropdownBtn">
+            <i class="fa-solid fa-user"></i>
+          </a>
+          <div class="account-dropdown-panel" id="accountDropdownPanel"></div>
+        </div>
+        <a href="Cart.html" class="bag-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </a>
+        <!-- Hamburger moved here -->
+        <i id="hamburger" class="fas fa-bars"></i>
+      </div>
+      <div>
+        <ul id="navbar">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="Shop.html">SHOP</a></li>
+          <li><a class="active" href="About.html">ABOUT</a></li>
+          <li><a href="Contact.html">CONTACT</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section id="OurStory">
+      <div class="story-img-wrap reveal">
+        <img
+          src="IMAGES/about photo.png"
+          alt="Fleur Haven florist arranging flowers"
+        />
+      </div>
+      <div class="story-text reveal">
+        <span class="section-label">Who We Are</span>
+        <h2>Born from a<br /><em>love of blooms</em></h2>
+        <p>
+          Fleur Haven began as a quiet dream a small studio in the heart of
+          Manila where every stem was chosen with intention and every
+          arrangement told a story. Founded in 2020 by a family of passionate
+          florists, we set out to redefine the gifting experience in the
+          Philippines.
+        </p>
+        <p>
+          We believe flowers are more than decoration. They are the language of
+          the heart whispered apologies, bold declarations, quiet gratitude. At
+          Fleur Haven, we craft each bouquet as a living letter from you to
+          someone who matters.
+        </p>
+        <p>
+          From our same-day delivery promise to our hand-sourced, long-lasting
+          blooms, every detail is held to the highest standard. Because the
+          moments that deserve flowers deserve nothing less than extraordinary.
+        </p>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="Team">
+      <span class="section-label reveal">The People Behind the Petals</span>
+      <h2 class="reveal">Meet Our Florists</h2>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-card-img">
+            <img src="IMAGES/cris.jpg" alt="Cris Breale Veloso" />
+          </div>
+          <div class="team-card-info">
+            <h4>Cris Breale Veloso</h4>
+            <span>Founder & Lead Florist</span>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-card-img">
+            <img src="IMAGES/profile/grace.jpg" alt="Mary Grace Apdo" />
+          </div>
+          <div class="team-card-info">
+            <h4>Mary Grace Apdo</h4>
+            <span>Creative Director</span>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-card-img">
+            <img src="IMAGES/profile/joram.jpg" alt="Joram Rebucas" />
+          </div>
+          <div class="team-card-info">
+            <h4>Joram Rebucas</h4>
+            <span>Head of Arrangements</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHILOSOPHY QUOTE -->
+    <section id="Philosophy">
+      <blockquote class="reveal">
+        "A flower does not think of competing with the flower next to it — it
+        simply blooms."
+      </blockquote>
+      <cite class="reveal">The Fleur Haven Philosophy</cite>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="Footer">
+      <div class="footer-logo">
+        <img src="IMAGES/Logo/Logo.png" class="footer-logo-img" />
+      </div>
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Shop.html">Shop</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+      <div class="footer-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 - All Rights Reserved Fleur Haven</p>
+      </div>
+    </footer>
+
+    <script>
+      // Scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add("visible"), i * 80);
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      reveals.forEach((el) => observer.observe(el));
+    </script>
+    <script src="fleur-data.js"></script>
+    <script src="cart.js"></script>
+    <script src="account-dropdown.js"></script>
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const navbar = document.getElementById("navbar");
+
+      hamburger.addEventListener("click", () => {
+        navbar.classList.toggle("open");
+        hamburger.classList.toggle("fa-bars");
+        hamburger.classList.toggle("fa-xmark");
+      });
+
+      // Optional: close navbar when a link is clicked
+      navbar.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navbar.classList.remove("open");
+        });
+      });
+    </script>
+  </body>
+</html>

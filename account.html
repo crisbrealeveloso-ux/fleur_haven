@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account — FLEUR HAVEN</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow-x: hidden;
+        background-color: #f0efeb;
+        font-family: "Jost", sans-serif;
+        min-height: 100vh;
+      }
+
+      /* ── HEADER ── */
+      #Header {
+        height: 80px;
+        display: flex;
+        align-items: center;
+        padding: 1px 40px;
+        background-color: #fcfbf7;
+        z-index: 999;
+        position: sticky;
+        top: 0;
+        border-bottom: 1px solid #eae8e2;
+      }
+      .Logo {
+        width: 80px;
+        height: auto;
+        mix-blend-mode: multiply;
+        filter: invert(1);
+      }
+      .header-icons {
+        position: absolute;
+        right: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .account-icon,
+      .bag-icon {
+        font-size: 18px;
+        color: gray;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .account-icon:hover,
+      .bag-icon:hover {
+        color: black;
+      }
+      #navbar {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        align-items: center;
+        list-style: none;
+      }
+      #navbar li {
+        padding: 0 25px;
+        position: relative;
+      }
+      #navbar li a {
+        font-family: "Jost", sans-serif;
+        font-weight: 500;
+        font-size: 15px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #555;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      #navbar li a:hover {
+        color: #1a1a1a;
+      }
+
+      /* ── RIGHT PANEL: form ── */
+      .account-form-side {
+        background: #fcfbf7;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 80px;
+        position: relative;
+      }
+
+      /* Tabs: Login / Sign Up */
+      .account-tabs {
+        display: flex;
+        gap: 0;
+        margin-bottom: 48px;
+        border-bottom: 1px solid #eae8e2;
+        width: 100%;
+        max-width: 380px;
+      }
+      .tab-btn {
+        flex: 1;
+        background: none;
+        border: none;
+        padding: 14px 0;
+        font-family: "Jost", sans-serif;
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #aaa;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.3s;
+      }
+      .tab-btn.active {
+        color: #1a1a1a;
+      }
+      .tab-btn.active::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #1a1a1a;
+      }
+
+      /* Form */
+      .auth-form {
+        width: 100%;
+        max-width: 380px;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        animation: fadeUp 0.4s ease;
+      }
+      .auth-form.active {
+        display: flex;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .form-heading {
+        font-family: "Jost", sans-serif;
+        font-size: 40px;
+        font-weight: 400;
+        color: #1a1a1a;
+        margin-bottom: 36px;
+        line-height: 1.1;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 24px;
+        position: relative;
+      }
+      .field-group label {
+        font-family: "Jost", sans-serif;
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #8a7e6e;
+      }
+      .field-group input {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #d5cfc5;
+        padding: 12px 0;
+        font-family: "Jost", sans-serif;
+        font-size: 14px;
+        font-weight: 300;
+        color: #1a1a1a;
+        outline: none;
+        transition: border-color 0.3s;
+        width: 100%;
+      }
+      .field-group input::placeholder {
+        color: #ccc;
+      }
+      .field-group input:focus {
+        border-bottom-color: #1a1a1a;
+      }
+
+      .field-group .toggle-pw {
+        position: absolute;
+        right: 0;
+        bottom: 12px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #bbb;
+        font-size: 14px;
+        transition: color 0.2s;
+      }
+      .field-group .toggle-pw:hover {
+        color: #555;
+      }
+
+      .forgot-link {
+        font-family: "Jost", sans-serif;
+        font-size: 11px;
+        font-weight: 300;
+        color: #8a7e6e;
+        text-decoration: none;
+        letter-spacing: 0.5px;
+        align-self: flex-end;
+        margin-top: -12px;
+        margin-bottom: 32px;
+        display: block;
+        transition: color 0.2s;
+      }
+      .forgot-link:hover {
+        color: #1a1a1a;
+      }
+
+      /* Submit */
+      .auth-submit {
+        width: 100%;
+        padding: 18px;
+        background: #f0efeb;
+        border: none;
+        border-radius: 10px;
+        font-family: "Jost", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: black;
+        cursor: pointer;
+        transition:
+          background 0.25s,
+          transform 0.15s;
+        margin-bottom: 24px;
+      }
+      .auth-submit:hover {
+        background: black;
+        color: white;
+        transform: translateY(-1px);
+      }
+      .auth-submit:active {
+        transform: translateY(0);
+      }
+
+      /* Divider OR */
+      .or-divider {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .or-divider span {
+        font-family: "Jost", sans-serif;
+        font-size: 11px;
+        font-weight: 300;
+        color: #bbb;
+        letter-spacing: 1px;
+        flex-shrink: 0;
+      }
+      .or-divider::before,
+      .or-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #eae8e2;
+      }
+
+      /* Social login buttons */
+
+      .social-btn {
+        width: 100%;
+        padding: 14px 20px;
+        background: transparent;
+        border: 1px solid #f0efeb;
+        border-radius: 10px;
+        font-family: "Jost", sans-serif;
+        font-size: 13px;
+        font-weight: 300;
+        color: black;
+        background: #f0efeb;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+        letter-spacing: 0.5px;
+      }
+      .social-btn:hover {
+        border-color: #1a1a1a;
+        background: #faf9f5;
+      }
+      .social-btn i {
+        font-size: 16px;
+      }
+      .social-btn .fa-google {
+        color: #db4437;
+      }
+
+      /* Switch tab text */
+      .switch-text {
+        font-family: "Jost", sans-serif;
+        font-size: 12px;
+        font-weight: 300;
+        color: #888;
+        text-align: center;
+        letter-spacing: 0.3px;
+      }
+      .switch-text button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-family: "Jost", sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        color: #1a1a1a;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding: 0;
+        transition: opacity 0.2s;
+      }
+      .switch-text button:hover {
+        opacity: 0.6;
+      }
+
+      /* ── FORGOT PASSWORD MODAL ── */
+      .fp-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+      }
+      .fp-overlay.open {
+        display: flex;
+      }
+      .fp-modal {
+        background: #fcfbf7;
+        padding: 52px 48px;
+        max-width: 420px;
+        width: 92%;
+        border-radius: 4px;
+        position: relative;
+        animation: fadeUp 0.3s ease;
+      }
+      .fp-close {
+        position: absolute;
+        top: 18px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 20px;
+        color: #aaa;
+        cursor: pointer;
+        line-height: 1;
+        transition: color 0.2s;
+      }
+      .fp-close:hover {
+        color: #1a1a1a;
+      }
+      .fp-heading {
+        font-family: "Jost", sans-serif;
+        font-size: 32px;
+        font-weight: 400;
+        color: #1a1a1a;
+        margin-bottom: 12px;
+      }
+      .fp-sub {
+        font-family: "Jost", sans-serif;
+        font-size: 13px;
+        font-weight: 300;
+        color: #8a7e6e;
+        margin-bottom: 32px;
+        line-height: 1.6;
+      }
+      #fpStep2,
+      #fpStep3 {
+        display: none;
+      }
+      #fpStep2.active,
+      #fpStep3.active {
+        display: block;
+      }
+      .fp-input {
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #d5cfc5;
+        padding: 12px 0;
+        font-family: "Jost", sans-serif;
+        font-size: 14px;
+        font-weight: 300;
+        color: #1a1a1a;
+        outline: none;
+        margin-bottom: 28px;
+        transition: border-color 0.3s;
+      }
+      .fp-input::placeholder {
+        color: #ccc;
+      }
+      .fp-input:focus {
+        border-bottom-color: #1a1a1a;
+      }
+      .fp-btn {
+        width: 100%;
+        padding: 16px;
+        background: #f0efeb;
+        border: none;
+        border-radius: 10px;
+        font-family: "Jost", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: black;
+        cursor: pointer;
+        transition:
+          background 0.25s,
+          color 0.25s,
+          transform 0.15s;
+      }
+      .fp-btn:hover {
+        background: black;
+        color: white;
+        transform: translateY(-1px);
+      }
+      .fp-success-icon {
+        font-size: 40px;
+        margin-bottom: 16px;
+        display: block;
+      }
+      .fp-code-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 28px;
+      }
+      .fp-code-row input {
+        flex: 1;
+        text-align: center;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid #d5cfc5;
+        padding: 12px 0;
+        font-size: 20px;
+        font-weight: 400;
+        color: #1a1a1a;
+        outline: none;
+        width: 0;
+        transition: border-color 0.3s;
+      }
+      .fp-code-row input:focus {
+        border-bottom-color: #1a1a1a;
+      }
+      .fp-resend {
+        font-family: "Jost", sans-serif;
+        font-size: 11px;
+        color: #8a7e6e;
+        text-decoration: none;
+        cursor: pointer;
+        display: block;
+        text-align: center;
+        margin-top: 16px;
+        letter-spacing: 0.5px;
+        transition: color 0.2s;
+      }
+      .fp-resend:hover {
+        color: #1a1a1a;
+      }
+
+      /* Name row for signup */
+      .name-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      @media (max-width: 799px) {
+        /* ── HEADER ── */
+        #Header {
+          height: auto;
+          padding: 14px 16px;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .Logo {
+          width: 60px;
+        }
+        .header-icons {
+          right: 16px;
+          gap: 14px;
+        }
+        .account-icon,
+        .bag-icon {
+          font-size: 16px;
+        }
+        #navbar {
+          position: static;
+          transform: none;
+          flex-wrap: wrap;
+          justify-content: center;
+          width: 100%;
+          padding: 6px 0 2px;
+        }
+        #navbar li {
+          padding: 6px 12px;
+        }
+        #navbar li a {
+          font-size: 12px;
+          letter-spacing: 1.5px;
+        }
+
+        /* ── FORM SIDE ── */
+        .account-form-side {
+          padding: 48px 24px;
+          justify-content: flex-start;
+        }
+
+        /* ── TABS ── */
+        .account-tabs {
+          max-width: 100%;
+          margin-bottom: 36px;
+        }
+        .tab-btn {
+          font-size: 11px;
+          letter-spacing: 2px;
+          padding: 12px 0;
+        }
+
+        /* ── FORM ── */
+        .auth-form {
+          max-width: 100%;
+        }
+        .form-heading {
+          font-size: 30px;
+          margin-bottom: 28px;
+        }
+
+        /* ── FIELDS ── */
+        .field-group {
+          margin-bottom: 20px;
+        }
+        .field-group input {
+          font-size: 16px; /* prevents iOS auto-zoom on focus */
+        }
+
+        /* ── NAME ROW ── */
+        .name-row {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+
+        /* ── SUBMIT & SOCIAL ── */
+        .auth-submit {
+          padding: 16px;
+          font-size: 12px;
+        }
+        .social-btn {
+          padding: 13px 16px;
+          font-size: 12px;
+        }
+
+        /* ── FORGOT PASSWORD MODAL ── */
+        .fp-modal {
+          padding: 40px 24px;
+          width: 94%;
+        }
+        .fp-heading {
+          font-size: 26px;
+        }
+        .fp-sub {
+          font-size: 12px;
+          margin-bottom: 24px;
+        }
+        .fp-code-row {
+          gap: 8px;
+        }
+        .fp-code-row input {
+          font-size: 18px;
+          padding: 10px 0;
+        }
+        #navbar {
+          position: fixed;
+          top: 70px;
+          left: 0;
+          right: 0;
+          width: 100%;
+          height: auto;
+
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+
+          background: #fcfbf7;
+          z-index: 999;
+
+          transform: translateY(-110%);
+          visibility: hidden;
+
+          margin: 0;
+          padding: 20px 0;
+        }
+
+        #navbar.open {
+          transform: translateY(0);
+          visibility: visible;
+        }
+      }
+    </style>
+    <script src="toast.js"></script>
+  </head>
+  <body>
+    <!--HEADER-->
+    <section id="Header">
+      <a href="#"><img src="IMAGES/Logo/Logo.png" class="Logo" /></a>
+      <div class="header-icons">
+        <div class="account-dropdown-wrap" id="accountDropdownWrap">
+          <a href="Account.html" class="account-icon" id="accountDropdownBtn">
+            <i class="fa-solid fa-user"></i>
+          </a>
+          <div class="account-dropdown-panel" id="accountDropdownPanel"></div>
+        </div>
+        <a href="Cart.html" class="bag-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </a>
+        <!-- Hamburger moved here -->
+        <i id="hamburger" class="fas fa-bars"></i>
+      </div>
+      <div>
+        <ul id="navbar">
+          <li><a class="active" href="index.html">HOME</a></li>
+          <li><a href="Shop.html">SHOP</a></li>
+          <li><a href="About.html">ABOUT</a></li>
+          <li><a href="Contact.html">CONTACT</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ACCOUNT PAGE -->
+    <div id="authMessage"></div>
+    <div id="AccountPage">
+      <!-- RIGHT: Form -->
+      <div class="account-form-side">
+        <!-- Tabs -->
+        <div class="account-tabs">
+          <button
+            class="tab-btn active"
+            id="tabLogin"
+            onclick="switchTab('login')"
+          >
+            Log In
+          </button>
+          <button class="tab-btn" id="tabSignup" onclick="switchTab('signup')">
+            Sign Up
+          </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form
+          class="auth-form active"
+          id="formLogin"
+          onsubmit="loginUser(event)"
+        >
+          <div class="field-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="email" required />
+          </div>
+
+          <div class="field-group">
+            <label for="loginPw">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Password"
+              required
+            />
+          </div>
+
+          <a
+            href="javascript:void(0)"
+            class="forgot-link"
+            onclick="openForgotModal(event)"
+            >Forgot your password?</a
+          >
+
+          <button type="submit" class="auth-submit" id="loginBtn">
+            Log In
+          </button>
+
+          <div class="or-divider"><span>or</span></div>
+
+          <p class="switch-text">
+            Don't have an account?
+            <button type="button" onclick="switchTab('signup')">Sign up</button>
+          </p>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form class="auth-form" id="formSignup" onsubmit="registerUser(event)">
+          <div class="name-row">
+            <div class="field-group">
+              <label for="signupFirst">First Name</label>
+              <input
+                type="text"
+                id="signupFirst"
+                placeholder="Isabella"
+                required
+              />
+            </div>
+            <div class="field-group">
+              <label for="signupLast">Last Name</label>
+              <input type="text" id="signupLast" placeholder="Reyes" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="signupEmail">Email Address</label>
+            <input
+              type="email"
+              id="signupEmail"
+              placeholder="you@email.com"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="signupPhone">Phone Number</label>
+            <input type="tel" id="signupPhone" placeholder="+63 912 345 6789" />
+          </div>
+
+          <div class="field-group">
+            <label for="signupPw">Password</label>
+            <input
+              type="password"
+              id="signupPw"
+              placeholder="Min. 8 characters"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-pw"
+              onclick="togglePassword('signupPw', this)"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            class="auth-submit"
+            id="registerBtn"
+            style="margin-top: 8px"
+          >
+            Create Account
+          </button>
+
+          <div class="or-divider"><span>or</span></div>
+
+          <p class="switch-text">
+            Already have an account?
+            <button type="button" onclick="switchTab('login')">Log in</button>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- FORGOT PASSWORD MODAL -->
+    <div class="fp-overlay" id="fpOverlay">
+      <div class="fp-modal">
+        <button
+          class="fp-close"
+          onclick="closeForgotModal()"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+
+        <!-- Step 1: Enter email -->
+        <div id="fpStep1">
+          <p class="fp-heading">Reset Password</p>
+          <p class="fp-sub">
+            Enter the email address linked to your account and we'll send you a
+            reset code.
+          </p>
+          <input
+            type="email"
+            class="fp-input"
+            id="fpEmail"
+            placeholder="your@email.com"
+          />
+          <button class="fp-btn" onclick="sendResetCode()">
+            Send Reset Code
+          </button>
+        </div>
+
+        <!-- Step 2: Enter code -->
+        <div id="fpStep2">
+          <p class="fp-heading">Check Your Email</p>
+          <p class="fp-sub" id="fpStep2Sub">
+            We sent a 6-digit code to <strong id="fpEmailDisplay"></strong>.
+            Enter it below.
+          </p>
+          <div class="fp-code-row">
+            <input
+              type="text"
+              maxlength="1"
+              class="fp-code-digit"
+              oninput="moveToNext(this, 0)"
+            />
+            <input
+              type="text"
+              maxlength="1"
+              class="fp-code-digit"
+              oninput="moveToNext(this, 1)"
+            />
+            <input
+              type="text"
+              maxlength="1"
+              class="fp-code-digit"
+              oninput="moveToNext(this, 2)"
+            />
+            <input
+              type="text"
+              maxlength="1"
+              class="fp-code-digit"
+              oninput="moveToNext(this, 3)"
+            />
+            <input
+              type="text"
+              maxlength="1"
+              class="fp-code-digit"
+              oninput="moveToNext(this, 4)"
+            />
+            <input
+              type="text"
+              maxlength="1"
+              class="fp-code-digit"
+              oninput="moveToNext(this, 5)"
+            />
+          </div>
+          <button class="fp-btn" onclick="verifyCode()">Verify Code</button>
+          <a class="fp-resend" onclick="sendResetCode()"
+            >Didn't receive it? Resend code</a
+          >
+        </div>
+
+        <!-- Step 3: New password -->
+        <div id="fpStep3">
+          <p class="fp-heading">New Password</p>
+          <p class="fp-sub">Choose a strong new password for your account.</p>
+          <input
+            type="password"
+            class="fp-input"
+            id="fpNewPw"
+            placeholder="New password (min. 8 characters)"
+          />
+          <input
+            type="password"
+            class="fp-input"
+            id="fpConfirmPw"
+            placeholder="Confirm new password"
+            style="margin-top: -10px"
+          />
+          <button class="fp-btn" onclick="submitNewPassword()">
+            Update Password
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="fleur-data.js"></script>
+    <script src="cart.js"></script>
+    <script>
+      // ── CART BADGE ────────────────────────────────────────────
+      function updateCartBadge() {
+        try {
+          const cart = JSON.parse(localStorage.getItem("fleurCart") || "[]");
+          const total = cart.reduce((s, i) => s + (i.qty || 1), 0);
+          const badge = document.getElementById("cartBadge");
+          if (badge) {
+            badge.textContent = total > 0 ? total : "";
+          }
+        } catch (e) {}
+      }
+      updateCartBadge();
+
+      // ── ACCOUNT DROPDOWN ─────────────────────────────────────
+      const STATUS_CLASS = {
+        "Order Placed": "placed",
+        "Payment Confirmed": "confirmed",
+        "Preparing Your Bouquet": "preparing",
+        "Out for Delivery": "delivery",
+        Delivered: "delivered",
+      };
+
+      function initDropdown() {
+        let user = null;
+        try {
+          user = JSON.parse(localStorage.getItem("fleur_user"));
+        } catch (e) {}
+
+        // On the account/login page, hide the dropdown panel entirely
+        const panel = document.getElementById("accountDropdownPanel");
+        const wrap = document.getElementById("accountDropdownWrap");
+        if (panel) panel.style.display = "none";
+
+        if (user && user.name) showLoggedInView(user);
+
+        const btn = document.getElementById("accountDropdownBtn");
+        if (!wrap || !panel || !btn) return;
+
+        btn.addEventListener("click", function (e) {
+          if (!user || !user.name) return; // let href navigate
+          e.preventDefault();
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", initDropdown);
+
+      // ── LOGGED-IN VIEW ───────────────────────────────────────
+      function getAddressStorageKey() {
+        const user = getLoggedInUser
+          ? getLoggedInUser()
+          : JSON.parse(localStorage.getItem("fleur_user") || "null");
+        if (!user) return "fleur_saved_address_guest";
+        // Use email as the primary key — most unique identifier per account
+        const uid = user.email
+          ? user.email.toLowerCase()
+          : user.id
+            ? String(user.id)
+            : null;
+        if (!uid) return "fleur_saved_address_guest";
+        return `fleur_saved_address_${uid}`;
+      }
+
+      function getSavedAddress() {
+        try {
+          return JSON.parse(
+            localStorage.getItem(getAddressStorageKey()) || "null",
+          );
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function renderAddressCard() {
+        const saved = getSavedAddress();
+        const el = document.getElementById("savedAddressBlock");
+        if (!el) return;
+        if (saved && (saved.address || saved.phone)) {
+          el.innerHTML = `
+            <div id="addressCard" style="background:#f8f7f4;border:1px solid #e8e3db;border-radius:4px;padding:20px 22px;margin-bottom:12px;position:relative;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+                <div style="flex:1;">
+                  ${saved.phone ? `<p style="font-family:'Jost',sans-serif;font-size:13px;color:#5a5246;margin:0 0 5px;"><i class="fa-solid fa-phone" style="width:14px;color:#b8a898;margin-right:8px;"></i>${saved.phone}</p>` : ""}
+                  ${saved.city ? `<p style="font-family:'Jost',sans-serif;font-size:13px;color:#5a5246;margin:0 0 5px;"><i class="fa-solid fa-city" style="width:14px;color:#b8a898;margin-right:8px;"></i>${saved.city}${saved.barangay ? ", " + saved.barangay : ""}</p>` : ""}
+                  ${saved.address ? `<p style="font-family:'Jost',sans-serif;font-size:13px;color:#5a5246;margin:0 0 5px;"><i class="fa-solid fa-location-dot" style="width:14px;color:#b8a898;margin-right:8px;"></i>${saved.address}</p>` : ""}
+                  ${saved.notes ? `<p style="font-family:'Jost',sans-serif;font-size:12px;color:#a09588;margin:6px 0 0;"><i class="fa-regular fa-note-sticky" style="width:14px;color:#c8bdb0;margin-right:8px;"></i>${saved.notes}</p>` : ""}
+                </div>
+                <div style="display:flex;gap:8px;flex-shrink:0;">
+                  <button onclick="openEditAddress()" style="background:none;border:1px solid #d5cfc5;border-radius:3px;padding:6px 12px;font-family:'Jost',sans-serif;font-size:12px;color:#5a5246;cursor:pointer;letter-spacing:0.5px;transition:all 0.2s;" onmouseover="this.style.borderColor='#1a1a1a';this.style.color='#1a1a1a'" onmouseout="this.style.borderColor='#d5cfc5';this.style.color='#5a5246'">Edit</button>
+                  <button onclick="deleteAddress()" style="background:none;border:1px solid #d5cfc5;border-radius:3px;padding:6px 12px;font-family:'Jost',sans-serif;font-size:12px;color:#c0756a;cursor:pointer;letter-spacing:0.5px;transition:all 0.2s;" onmouseover="this.style.borderColor='#c0756a'" onmouseout="this.style.borderColor='#d5cfc5'"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+              </div>
+            </div>
+            <p style="font-family:'Jost',sans-serif;font-size:11px;color:#b8a898;letter-spacing:0.3px;">This address will be pre-filled at checkout.</p>
+          `;
+        } else {
+          el.innerHTML = `
+            <div style="background:#f8f7f4;border:1px dashed #d5cfc5;border-radius:4px;padding:24px 22px;text-align:center;margin-bottom:12px;">
+              <p style="font-family:'Jost',sans-serif;font-size:13px;color:#a09588;margin:0 0 14px;letter-spacing:0.3px;">No saved address yet.</p>
+              <button onclick="openEditAddress()" style="background:#1a1a1a;color:#fff;border:none;padding:10px 22px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:1px;cursor:pointer;border-radius:2px;">+ Add Address</button>
+            </div>
+          `;
+        }
+      }
+
+      function openEditAddress() {
+        const saved = getSavedAddress() || {};
+        document.getElementById("addrPhone").value = saved.phone || "";
+        document.getElementById("addrCity").value = saved.city || "";
+        document.getElementById("addrBarangay").value = saved.barangay || "";
+        document.getElementById("addrStreet").value = saved.address || "";
+        document.getElementById("addrNotes").value = saved.notes || "";
+        document.getElementById("addressModal").style.display = "flex";
+      }
+
+      function closeAddressModal() {
+        document.getElementById("addressModal").style.display = "none";
+      }
+
+      function saveAddressFromModal() {
+        const phone = document.getElementById("addrPhone").value.trim();
+        const city = document.getElementById("addrCity").value.trim();
+        const barangay = document.getElementById("addrBarangay").value.trim();
+        const address = document.getElementById("addrStreet").value.trim();
+        const notes = document.getElementById("addrNotes").value.trim();
+        if (!address && !phone) {
+          document.getElementById("addrStreet").style.borderBottomColor =
+            "#c0756a";
+          return;
+        }
+        const addrData = { phone, city, barangay, address, notes };
+        localStorage.setItem(getAddressStorageKey(), JSON.stringify(addrData));
+        // Also persist to DB
+        if (typeof saveAddressToDB === "function") {
+          saveAddressToDB(addrData);
+        }
+        closeAddressModal();
+        renderAddressCard();
+        fleurToast("Delivery address saved!", "success", 2500);
+      }
+
+      function deleteAddress() {
+        if (!confirm("Remove your saved address?")) return;
+        localStorage.removeItem(getAddressStorageKey());
+        // Also delete from DB
+        try {
+          const fd = new FormData();
+          fd.append("action", "delete");
+          fetch("/fleur_haven/api/address.php", {
+            method: "POST",
+            body: fd,
+            credentials: "same-origin",
+          }).catch(() => {});
+        } catch (e) {}
+        renderAddressCard();
+      }
+
+      function showLoggedInView(user) {
+        document.getElementById("AccountPage").innerHTML = `
+          <div class="account-form-side" style="min-height: 60vh;">
+            <h2 class="form-heading">Welcome back,<br>${user.name}</h2>
+            <p style="font-family:'Jost',sans-serif; color:#8a7e6e; margin-bottom:32px;">${user.email}</p>
+            <a href="orders.html" class="auth-submit" style="max-width:380px;display:block;text-align:center;text-decoration:none;padding:18px;">
+              View My Orders
+            </a>
+
+            <!-- Saved Delivery Address -->
+            <div style="max-width:380px;margin-top:36px;">
+              <p style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#a09588;margin-bottom:14px;">Saved Delivery Address</p>
+              <div id="savedAddressBlock"></div>
+            </div>
+
+            <button class="auth-submit" style="max-width:380px;margin-top:28px;background:#f0efeb;color:#1a1a1a;" onclick="logoutUser()">Log Out</button>
+          </div>
+
+          <!-- Address Edit Modal -->
+          <div id="addressModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:9999;align-items:center;justify-content:center;padding:20px;">
+            <div style="background:#fff;border-radius:4px;padding:36px 32px;width:100%;max-width:440px;position:relative;max-height:90vh;overflow-y:auto;">
+              <button onclick="closeAddressModal()" style="position:absolute;top:16px;right:18px;background:none;border:none;font-size:20px;color:#aaa;cursor:pointer;line-height:1;">&#215;</button>
+              <h3 style="font-family:'Jost',sans-serif;font-size:22px;font-weight:400;color:#1a1a1a;margin-bottom:8px;">Delivery Address</h3>
+              <p style="font-family:'Jost',sans-serif;font-size:13px;color:#a09588;margin-bottom:28px;">Saved address will auto-fill at checkout.</p>
+
+              <div style="margin-bottom:20px;">
+                <label style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#a09588;display:block;margin-bottom:6px;">Phone Number</label>
+                <input id="addrPhone" type="tel" placeholder="+63 912 345 6789" style="width:100%;background:transparent;border:none;border-bottom:1px solid #d5cfc5;padding:10px 0;font-family:'Jost',sans-serif;font-size:14px;color:#1a1a1a;outline:none;box-sizing:border-box;" />
+              </div>
+              <div style="margin-bottom:20px;">
+                <label style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#a09588;display:block;margin-bottom:6px;">City / Municipality</label>
+                <input id="addrCity" type="text" placeholder="e.g. Butuan City" style="width:100%;background:transparent;border:none;border-bottom:1px solid #d5cfc5;padding:10px 0;font-family:'Jost',sans-serif;font-size:14px;color:#1a1a1a;outline:none;box-sizing:border-box;" />
+              </div>
+              <div style="margin-bottom:20px;">
+                <label style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#a09588;display:block;margin-bottom:6px;">Barangay</label>
+                <input id="addrBarangay" type="text" placeholder="e.g. Libertad" style="width:100%;background:transparent;border:none;border-bottom:1px solid #d5cfc5;padding:10px 0;font-family:'Jost',sans-serif;font-size:14px;color:#1a1a1a;outline:none;box-sizing:border-box;" />
+              </div>
+              <div style="margin-bottom:20px;">
+                <label style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#a09588;display:block;margin-bottom:6px;">Street / Building / House No. <span style="color:#c0756a;">*</span></label>
+                <input id="addrStreet" type="text" placeholder="e.g. 123 Rizal St., Unit 4B" style="width:100%;background:transparent;border:none;border-bottom:1px solid #d5cfc5;padding:10px 0;font-family:'Jost',sans-serif;font-size:14px;color:#1a1a1a;outline:none;box-sizing:border-box;transition:border-color 0.2s;" oninput="this.style.borderBottomColor='#d5cfc5'" />
+              </div>
+              <div style="margin-bottom:28px;">
+                <label style="font-family:'Jost',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#a09588;display:block;margin-bottom:6px;">Delivery Notes <span style="color:#c8bdb0;font-size:10px;">(optional)</span></label>
+                <input id="addrNotes" type="text" placeholder="e.g. Leave at gate, call upon arrival" style="width:100%;background:transparent;border:none;border-bottom:1px solid #d5cfc5;padding:10px 0;font-family:'Jost',sans-serif;font-size:14px;color:#1a1a1a;outline:none;box-sizing:border-box;" />
+              </div>
+
+              <div style="display:flex;gap:10px;">
+                <button onclick="saveAddressFromModal()" style="flex:1;background:#1a1a1a;color:#fff;border:none;padding:14px;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:1px;cursor:pointer;border-radius:2px;transition:background 0.2s;" onmouseover="this.style.background='#3a3a3a'" onmouseout="this.style.background='#1a1a1a'">Save Address</button>
+                <button onclick="closeAddressModal()" style="flex:1;background:#f0efeb;color:#1a1a1a;border:none;padding:14px;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:1px;cursor:pointer;border-radius:2px;">Cancel</button>
+              </div>
+            </div>
+          </div>
+        `;
+        renderAddressCard();
+      }
+
+      function logoutUser() {
+        localStorage.removeItem("fleur_user");
+        sessionStorage.removeItem("fleur_user");
+        localStorage.removeItem("fleurCart");
+        localStorage.removeItem("fleur_jwt"); // clear JWT
+        fetch("http://localhost/fleur_haven/api/logout.php").catch(() => {});
+        window.location.reload();
+      }
+
+      function switchTab(tab) {
+        document
+          .getElementById("tabLogin")
+          .classList.toggle("active", tab === "login");
+        document
+          .getElementById("tabSignup")
+          .classList.toggle("active", tab === "signup");
+        document
+          .getElementById("formLogin")
+          .classList.toggle("active", tab === "login");
+        document
+          .getElementById("formSignup")
+          .classList.toggle("active", tab === "signup");
+      }
+
+      function togglePassword(inputId, btn) {
+        const input = document.getElementById(inputId);
+        const icon = btn.querySelector("i");
+        if (input.type === "password") {
+          input.type = "text";
+          icon.className = "fa-regular fa-eye-slash";
+        } else {
+          input.type = "password";
+          icon.className = "fa-regular fa-eye";
+        }
+      }
+
+      // ── REGISTER ─────────────────────────────────────────────
+      async function registerUser(e) {
+        e.preventDefault();
+
+        const firstName = document.getElementById("signupFirst").value.trim();
+        const lastName = document.getElementById("signupLast").value.trim();
+        const phone = document.getElementById("signupPhone").value.trim();
+        const email = document.getElementById("signupEmail").value.trim();
+
+        if (
+          !/^[A-Za-z\s]+$/.test(firstName) ||
+          !/^[A-Za-z\s]+$/.test(lastName)
+        ) {
+          alert(
+            "Invalid input. First name and last name should contain letters only.",
+          );
+          return;
+        }
+
+        if (!/^\d{11}$/.test(phone)) {
+          alert("Phone number must contain exactly 11 digits.");
+          return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          alert("Please enter a valid email address.");
+          return;
+        }
+        const btn = document.getElementById("registerBtn");
+        btn.textContent = "Creating account...";
+        btn.disabled = true;
+        try {
+          const res = await fetch(
+            "http://localhost/fleur_haven/api/register.php",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                first_name: document.getElementById("signupFirst").value,
+                last_name: document.getElementById("signupLast").value,
+                email: document.getElementById("signupEmail").value,
+                phone: document.getElementById("signupPhone").value,
+                password: document.getElementById("signupPw").value,
+              }),
+            },
+          );
+          const data = await res.json();
+          alert(data.message);
+          if (data.success) {
+            const returnTo =
+              sessionStorage.getItem("fleur_returnTo") || "index.html";
+            sessionStorage.removeItem("fleur_returnTo");
+            window.location.href = returnTo;
+          }
+        } catch (error) {
+          alert("Request failed. Please try again.");
+        }
+        btn.textContent = "Create Account";
+        btn.disabled = false;
+      }
+
+      // ── ADMIN CREDENTIALS ────────────────────────────────────
+      const ADMIN_EMAIL = "admin@fleurhaven.com";
+      const ADMIN_PASSWORD = "FleurAdmin2026!";
+
+      // ── LOGIN ────────────────────────────────────────────────
+      async function loginUser(event) {
+        event.preventDefault();
+        const btn = document.getElementById("loginBtn");
+        const email = document.getElementById("loginEmail").value.trim();
+        const pw = document.getElementById("loginPassword").value;
+
+        // Admin shortcut — no server call needed
+        if (
+          email.toLowerCase() === ADMIN_EMAIL.toLowerCase() &&
+          pw === ADMIN_PASSWORD
+        ) {
+          // Store admin user in localStorage so isAdminUser() works across all pages
+          const adminUser = { name: "Admin", email: ADMIN_EMAIL, id: "admin" };
+          localStorage.setItem("fleur_user", JSON.stringify(adminUser));
+          sessionStorage.setItem("fleur_user", JSON.stringify(adminUser));
+          sessionStorage.setItem("fleur_admin_auth", "true");
+          window.location.href = "admin.html";
+          return;
+        }
+
+        btn.textContent = "Logging in...";
+        btn.disabled = true;
+        try {
+          const formData = new FormData();
+          formData.append("email", email);
+          formData.append("password", pw);
+          const response = await fetch("/fleur_haven/api/login.php", {
+            method: "POST",
+            body: formData,
+            credentials: "same-origin",
+          });
+          const data = await response.json();
+          if (data.success) {
+            localStorage.setItem("fleur_user", JSON.stringify(data.user));
+            sessionStorage.setItem("fleur_user", JSON.stringify(data.user));
+            // ── Store JWT for use in API requests ──────────────
+            if (data.token) {
+              localStorage.setItem("fleur_jwt", data.token);
+            }
+            localStorage.removeItem("fleurCart");
+            try {
+              await mergeGuestCartToDB();
+              await loadCartFromDB();
+            } catch (err) {}
+            const returnTo =
+              sessionStorage.getItem("fleur_returnTo") || "index.html";
+            sessionStorage.removeItem("fleur_returnTo");
+            window.location.href = returnTo;
+          } else {
+            alert(data.message);
+          }
+        } catch (error) {
+          alert("Request failed. Check that your server is running.");
+        }
+        btn.textContent = "Log In";
+        btn.disabled = false;
+      }
+
+      // ── FORGOT PASSWORD ──────────────────────────────────────
+      let _fpCode = "";
+
+      function openForgotModal(e) {
+        if (e) e.preventDefault();
+        // Reset to step 1
+        document.getElementById("fpStep1").style.display = "";
+        document.getElementById("fpStep2").classList.remove("active");
+        document.getElementById("fpStep3").classList.remove("active");
+        document.getElementById("fpEmail").value = "";
+        document.getElementById("fpOverlay").classList.add("open");
+        setTimeout(() => document.getElementById("fpEmail").focus(), 100);
+      }
+
+      function closeForgotModal() {
+        document.getElementById("fpOverlay").classList.remove("open");
+      }
+
+      // Close on backdrop click
+      window.addEventListener("DOMContentLoaded", function () {
+        var overlay = document.getElementById("fpOverlay");
+        if (overlay)
+          overlay.addEventListener("click", function (e) {
+            if (e.target === this) closeForgotModal();
+          });
+      });
+
+      function sendResetCode() {
+        const email = document.getElementById("fpEmail").value.trim();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          document.getElementById("fpEmail").focus();
+          document.getElementById("fpEmail").style.borderBottomColor =
+            "#c0392b";
+          return;
+        }
+        document.getElementById("fpEmail").style.borderBottomColor = "";
+
+        fetch("api/forgot_password.php", {
+          method: "POST",
+          body: new URLSearchParams({ email }),
+        })
+          .then((r) => r.json())
+          .then((data) => {
+            if (data.success) {
+              document.getElementById("fpEmailDisplay").textContent = email;
+              document.getElementById("fpStep1").style.display = "none";
+              document.getElementById("fpStep2").classList.add("active");
+              document
+                .querySelectorAll(".fp-code-digit")
+                .forEach((i) => (i.value = ""));
+              setTimeout(
+                () => document.querySelectorAll(".fp-code-digit")[0].focus(),
+                100,
+              );
+            } else {
+              alert(data.message);
+            }
+          });
+      }
+
+      function moveToNext(input, idx) {
+        input.value = input.value.replace(/\D/g, "");
+        if (input.value && idx < 5) {
+          document.querySelectorAll(".fp-code-digit")[idx + 1].focus();
+        }
+      }
+
+      function verifyCode() {
+        const entered = Array.from(document.querySelectorAll(".fp-code-digit"))
+          .map((i) => i.value)
+          .join("");
+        if (entered.length < 6) {
+          document.querySelectorAll(".fp-code-digit")[0].focus();
+          return;
+        }
+        if (false) {
+          document.querySelectorAll(".fp-code-digit").forEach((i) => {
+            i.style.borderBottomColor = "#c0392b";
+            i.value = "";
+          });
+          document.querySelectorAll(".fp-code-digit")[0].focus();
+          return;
+        }
+        // Code correct → show new password step
+        document.getElementById("fpStep2").classList.remove("active");
+        document.getElementById("fpStep3").classList.add("active");
+        setTimeout(() => document.getElementById("fpNewPw").focus(), 100);
+      }
+
+      function submitNewPassword() {
+        const pw1 = document.getElementById("fpNewPw").value;
+        const pw2 = document.getElementById("fpConfirmPw").value;
+        const email = document.getElementById("fpEmailDisplay").textContent;
+        const otp = Array.from(document.querySelectorAll(".fp-code-digit"))
+          .map((i) => i.value)
+          .join("");
+
+        if (pw1.length < 8) {
+          document.getElementById("fpNewPw").style.borderBottomColor =
+            "#c0392b";
+          return;
+        }
+        if (pw1 !== pw2) {
+          document.getElementById("fpConfirmPw").style.borderBottomColor =
+            "#c0392b";
+          return;
+        }
+
+        fetch("api/verify_otp.php", {
+          method: "POST",
+          body: new URLSearchParams({ email, otp, password: pw1 }),
+        })
+          .then((r) => r.json())
+          .then((data) => {
+            if (data.success) {
+              closeForgotModal();
+              fleurToast(
+                "🌸 Password updated! You can now log in.",
+                "success",
+                5000,
+              );
+            } else {
+              alert(data.message);
+            }
+          });
+      }
+
+      // ── GOOGLE SIGN-IN ───────────────────────────────────────
+      // IMPORTANT: Replace 'YOUR_GOOGLE_CLIENT_ID' below with your actual
+      // Google OAuth Client ID from https://console.cloud.google.com/
+      const GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID";
+
+      function handleGoogleSignIn() {
+        if (typeof google === "undefined" || !google.accounts) {
+          alert(
+            "Google Sign-In is not available. Please ensure you have set a valid Google Client ID and are running on a registered domain.",
+          );
+          return;
+        }
+        const client = google.accounts.oauth2.initTokenClient({
+          client_id: GOOGLE_CLIENT_ID,
+          scope: "openid email profile",
+          callback: async (tokenResponse) => {
+            if (tokenResponse.error) {
+              alert("Google Sign-In failed: " + tokenResponse.error);
+              return;
+            }
+            try {
+              // Fetch the user's Google profile
+              const profileRes = await fetch(
+                "https://www.googleapis.com/oauth2/v3/userinfo",
+                {
+                  headers: {
+                    Authorization: "Bearer " + tokenResponse.access_token,
+                  },
+                },
+              );
+              const profile = await profileRes.json();
+              // Store as logged-in user
+              const user = {
+                name: profile.name,
+                email: profile.email,
+                picture: profile.picture,
+                provider: "google",
+              };
+              localStorage.setItem("fleur_user", JSON.stringify(user));
+              sessionStorage.setItem("fleur_user", JSON.stringify(user));
+              localStorage.removeItem("fleurCart");
+              // Redirect to previous page or homepage
+              const returnTo =
+                sessionStorage.getItem("fleur_returnTo") || "index.html";
+              sessionStorage.removeItem("fleur_returnTo");
+              window.location.href = returnTo;
+            } catch (err) {
+              alert("Failed to retrieve Google profile. Please try again.");
+            }
+          },
+        });
+        client.requestAccessToken({ prompt: "select_account" });
+      }
+    </script>
+
+    <script>
+      function showValidationMessage(message) {
+        alert(message);
+      }
+
+      function allowLettersOnly(input, message) {
+        input.addEventListener("input", function () {
+          const cleaned = this.value.replace(/[^a-zA-Z\s]/g, "");
+          if (cleaned !== this.value) {
+            this.value = cleaned;
+            showValidationMessage(message || "Invalid input. Letters only.");
+          }
+        });
+      }
+
+      function validatePhoneInput(input) {
+        input.addEventListener("input", function () {
+          let cleaned = this.value.replace(/\D/g, "");
+          if (cleaned !== this.value) {
+            showValidationMessage("Phone number should contain numbers only.");
+          }
+          if (cleaned.length > 11) {
+            cleaned = cleaned.slice(0, 11);
+            showValidationMessage(
+              "Phone number must be exactly 11 digits only.",
+            );
+          }
+          this.value = cleaned;
+        });
+
+        input.addEventListener("blur", function () {
+          if (this.value && this.value.length !== 11) {
+            showValidationMessage(
+              "Phone number must contain exactly 11 digits.",
+            );
+          }
+        });
+      }
+
+      function validateEmailInput(input) {
+        input.addEventListener("blur", function () {
+          const value = this.value.trim();
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (value && !emailPattern.test(value)) {
+            showValidationMessage("Please enter a valid email address.");
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        ["signupFirst", "signupLast", "firstName"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el)
+            allowLettersOnly(
+              el,
+              "Invalid input. Names should contain letters only.",
+            );
+        });
+
+        ["signupPhone", "addrPhone", "fieldPhone"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) validatePhoneInput(el);
+        });
+
+        ["signupEmail", "fieldEmail", "email"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) validateEmailInput(el);
+        });
+      });
+    </script>
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const navbar = document.getElementById("navbar");
+
+      hamburger.addEventListener("click", () => {
+        navbar.classList.toggle("open");
+        hamburger.classList.toggle("fa-bars");
+        hamburger.classList.toggle("fa-xmark");
+      });
+
+      // Optional: close navbar when a link is clicked
+      navbar.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navbar.classList.remove("open");
+        });
+      });
+    </script>
+  </body>
+</html>

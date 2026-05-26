@@ -1,0 +1,1798 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLEUR HAVEN</title>
+    <!--FONTS-->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <!--CSS-->
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script src="toast.js"></script>
+  </head>
+  <body>
+    <!--HEADER-->
+    <section id="Header">
+      <a href="#"><img src="IMAGES/Logo/Logo.png" class="Logo" /></a>
+      <div class="header-icons">
+        <div class="account-dropdown-wrap" id="accountDropdownWrap">
+          <a href="Account.html" class="account-icon" id="accountDropdownBtn">
+            <i class="fa-solid fa-user"></i>
+          </a>
+          <div class="account-dropdown-panel" id="accountDropdownPanel"></div>
+        </div>
+        <a href="Cart.html" class="bag-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </a>
+        <!-- Hamburger moved here -->
+        <i id="hamburger" class="fas fa-bars"></i>
+      </div>
+      <div>
+        <ul id="navbar">
+          <li><a href="index.html">HOME</a></li>
+          <li><a class="active" href="Shop.html">SHOP</a></li>
+          <li><a href="About.html">ABOUT</a></li>
+          <li><a href="Contact.html">CONTACT</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!--SHOP PRODUCTS-->
+    <section id="ShopProducts">
+      <h2>Fleur Haven</h2>
+      <p>FLOWERS</p>
+      <div class="shop-grid">
+        <!-- HOME PAGE FLOWERS -->
+        <div class="shop-card" data-category="homepage">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Sweet Heart"
+              ><img src="IMAGES/Flowers/Home page/1.png" alt="Sweet Heart"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Sweet Heart</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,990.00</span
+              ><span class="sale-price">₱3,990.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="homepage">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Pink Bubbles"
+              ><img src="IMAGES/Flowers/Home page/2.png" alt="Pink Bubbles"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Pink Bubbles</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,990.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="homepage">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Into You"
+              ><img src="IMAGES/Flowers/Home page/3.png" alt="Into You"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Into You</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,690.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="homepage">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Darling Devotion"
+              ><img src="IMAGES/Flowers/Home page/4.png" alt="Darling Devotion"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Darling Devotion</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="homepage">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Candy Rush"
+              ><img src="IMAGES/Flowers/Home page/5.png" alt="Candy Rush"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Candy Rush</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,490.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="homepage">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Blush Rose"
+              ><img src="IMAGES/Flowers/Home page/6.png" alt="Blush Rose"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Blush Rose</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,190.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="homepage">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Blushed"
+              ><img src="IMAGES/Flowers/Home page/7.png" alt="Blushed"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Blushed</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,190.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="homepage">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Be Mine"
+              ><img src="IMAGES/Flowers/Home page/8.png" alt="Be Mine"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Be Mine</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,490.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="homepage">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Belle"
+              ><img src="IMAGES/Flowers/Home page/9.png" alt="Belle"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Belle</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱4,590.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="homepage">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Amalia"
+              ><img src="IMAGES/Flowers/Home page/10.png" alt="Amalia"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Amalia</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,890.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <!-- ANNIVERSARY -->
+        <div class="shop-card" data-category="anniversary">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Esmeralde"
+              ><img src="IMAGES/Flowers/Anniversary/1.png" alt="Esmeralde"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Esmeralde</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,490.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="anniversary">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Pink Bubbles"
+              ><img src="IMAGES/Flowers/Anniversary/2.png" alt="Pink Bubbles"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Pink Bubbles</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,990.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="anniversary">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Sweet Heart"
+              ><img src="IMAGES/Flowers/Anniversary/3.png" alt="Sweet Heart"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Sweet Heart</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,390.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="anniversary">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Carmine"
+              ><img src="IMAGES/Flowers/Anniversary/4.png" alt="Carmine"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Carmine</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,090.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="anniversary">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Belinda Tulips"
+              ><img src="IMAGES/Flowers/Anniversary/5.png" alt="Belinda Tulips"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Belinda Tulips</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="anniversary">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Expressions of Love"
+              ><img
+                src="IMAGES/Flowers/Anniversary/6.png"
+                alt="Expressions of Love"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Expressions of Love</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="anniversary">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Your Moment"
+              ><img src="IMAGES/Flowers/Anniversary/7.png" alt="Your Moment"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Your Moment</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,490.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="anniversary">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Sincere Love"
+              ><img src="IMAGES/Flowers/Anniversary/8.png" alt="Sincere Love"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Sincere Love</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,690.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="anniversary">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Amalia"
+              ><img src="IMAGES/Flowers/Anniversary/9.png" alt="Amalia"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Amalia</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,890.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="anniversary">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Candy Rush"
+              ><img src="IMAGES/Flowers/Anniversary/10.png" alt="Candy Rush"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Candy Rush</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,990.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <!-- APOLOGY -->
+        <div class="shop-card" data-category="apology">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Deeply in Love"
+              ><img src="IMAGES/Flowers/Apology/1.png" alt="Deeply in Love"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Deeply in Love</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,590.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="apology">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Fire Sunset"
+              ><img src="IMAGES/Flowers/Apology/2.png" alt="Fire Sunset"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Fire Sunset</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="apology">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Garnet"
+              ><img src="IMAGES/Flowers/Apology/3.png" alt="Garnet"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Garnet</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,390.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="apology">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Pink Puff"
+              ><img src="IMAGES/Flowers/Apology/4.png" alt="Pink Puff"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Pink Puff</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱4,390.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="apology">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Dawn Sunflower and Fruites"
+              ><img
+                src="IMAGES/Flowers/Apology/5.png"
+                alt="Dawn Sunflower and Fruites"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Dawn Sunflower and Fruites</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱4,190.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="apology">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Esmeralde"
+              ><img src="IMAGES/Flowers/Apology/6.png" alt="Esmeralde"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Esmeralde</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,490.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="apology">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=My Princess"
+              ><img src="IMAGES/Flowers/Apology/7.png" alt="My Princess"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>My Princess</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,190.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="apology">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Into You"
+              ><img src="IMAGES/Flowers/Apology/8.png" alt="Into You"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Into You</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,590.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="apology">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Belinda Tulips"
+              ><img src="IMAGES/Flowers/Apology/9.png" alt="Belinda Tulips"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Belinda Tulips</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="apology">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Sweet Heart"
+              ><img src="IMAGES/Flowers/Apology/10.png" alt="Sweet Heart"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Sweet Heart</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,390.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <!-- BIRTHDAY -->
+        <div class="shop-card" data-category="birthday">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Bernice Teddy Bouquet"
+              ><img
+                src="IMAGES/Flowers/Birthday/1.png"
+                alt="Bernice Teddy Bouquet"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Bernice Teddy Bouquet</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,690.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="birthday">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Sunflower and Fruit Basket"
+              ><img
+                src="IMAGES/Flowers/Birthday/2.png"
+                alt="Sunflower and Fruit Basket"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Sunflower and Fruit Basket</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱4,190.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="birthday">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Sweeter Blooms"
+              ><img src="IMAGES/Flowers/Birthday/3.png" alt="Sweeter Blooms"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Sweeter Blooms</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,690.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="birthday">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Esmeralde"
+              ><img src="IMAGES/Flowers/Birthday/4.png" alt="Esmeralde"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Esmeralde</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,490.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="birthday">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Fire Lily"
+              ><img src="IMAGES/Flowers/Birthday/5.png" alt="Fire Lily"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Fire Lily</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="birthday">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Pink Bubbles"
+              ><img src="IMAGES/Flowers/Birthday/6.png" alt="Pink Bubbles"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Pink Bubbles</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,990.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="birthday">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Carmine"
+              ><img src="IMAGES/Flowers/Birthday/7.png" alt="Carmine"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Carmine</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,090.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="birthday">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Belinda Tulips"
+              ><img src="IMAGES/Flowers/Birthday/8.png" alt="Belinda Tulips"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Belinda Tulips</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="birthday">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Candy Rush"
+              ><img src="IMAGES/Flowers/Birthday/9.png" alt="Candy Rush"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Candy Rush</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,990.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="birthday">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Amity"
+              ><img src="IMAGES/Flowers/Birthday/10.png" alt="Amity"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Amity</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,090.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <!-- CONGRATULATORY -->
+        <div class="shop-card" data-category="congratulatory">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Grand Opening Flowers"
+              ><img
+                src="IMAGES/Flowers/Congratulatory/1.png"
+                alt="Grand Opening Flowers"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Grand Opening Flowers</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱5,590.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="congratulatory">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Perfect Combination"
+              ><img
+                src="IMAGES/Flowers/Congratulatory/2.png"
+                alt="Perfect Combination"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Perfect Combination</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,990.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="congratulatory">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=My Sweet Basket"
+              ><img
+                src="IMAGES/Flowers/Congratulatory/3.png"
+                alt="My Sweet Basket"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>My Sweet Basket</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="congratulatory">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Purple Dreams"
+              ><img
+                src="IMAGES/Flowers/Congratulatory/4.png"
+                alt="Purple Dreams"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Purple Dreams</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,190.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="congratulatory">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Bubble Gum"
+              ><img src="IMAGES/Flowers/Congratulatory/5.png" alt="Bubble Gum"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Bubble Gum</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,690.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="congratulatory">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Amity"
+              ><img src="IMAGES/Flowers/Congratulatory/6.png" alt="Amity"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Amity</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,090.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="congratulatory">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Blushing Blooms"
+              ><img
+                src="IMAGES/Flowers/Congratulatory/7.png"
+                alt="Blushing Blooms"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Blushing Blooms</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,990.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="congratulatory">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Darling Devotion"
+              ><img
+                src="IMAGES/Flowers/Congratulatory/8.png"
+                alt="Darling Devotion"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Darling Devotion</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="congratulatory">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Sunshine Galore"
+              ><img
+                src="IMAGES/Flowers/Congratulatory/9.png"
+                alt="Sunshine Galore"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Sunshine Galore</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱4,090.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="congratulatory">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Candy Rush"
+              ><img src="IMAGES/Flowers/Congratulatory/10.png" alt="Candy Rush"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Candy Rush</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,990.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <!-- SYMPATHY / FUNERAL -->
+        <div class="shop-card" data-category="sympathy">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Eternal Serenity Arrangement"
+              ><img
+                src="IMAGES/Flowers/Funeral/1.png"
+                alt="Eternal Serenity Arrangement"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Eternal Serenity Arrangement</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱7,590.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="sympathy">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Faith and Adoration Sympathy Flowers"
+              ><img
+                src="IMAGES/Flowers/Funeral/2.png"
+                alt="Faith and Adoration Sympathy Flowers"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Faith and Adoration Sympathy Flowers</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱7,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="sympathy">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Petals of Quiet Memory"
+              ><img
+                src="IMAGES/Flowers/Funeral/3.png"
+                alt="Petals of Quiet Memory"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Petals of Quiet Memory</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱2,800.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="sympathy">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Peaceful Demise"
+              ><img src="IMAGES/Flowers/Funeral/4.png" alt="Peaceful Demise"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Peaceful Demise</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱6,690.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="sympathy">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Condolences Flower Stand"
+              ><img
+                src="IMAGES/Flowers/Funeral/5.png"
+                alt="Condolences Flower Stand"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Condolences Flower Stand</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱7,290.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="sympathy">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Funeral Flower Basket"
+              ><img
+                src="IMAGES/Flowers/Funeral/6.png"
+                alt="Funeral Flower Basket"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Funeral Flower Basket</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱3,390.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="sympathy">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Sympathy Flowers"
+              ><img src="IMAGES/Flowers/Funeral/7.png" alt="Sympathy Flowers"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Sympathy Flowers</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱5,590.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="sympathy">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Round Condolence Flowers"
+              ><img
+                src="IMAGES/Flowers/Funeral/8.png"
+                alt="Round Condolence Flowers"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Round Condolence Flowers</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱6,890.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="sympathy">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=White Condolence Flowers"
+              ><img
+                src="IMAGES/Flowers/Funeral/9.png"
+                alt="White Condolence Flowers"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>White Condolence Flowers</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱5,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="sympathy">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Simple Sympathy Flowers"
+              ><img
+                src="IMAGES/Flowers/Funeral/10.png"
+                alt="Simple Sympathy Flowers"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Simple Sympathy Flowers</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱4,190.00</span
+              ><span class="sale-price">₱5,090.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <!-- GET WELL SOON -->
+        <div class="shop-card" data-category="getwellsoon">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Multi Color Bouquet"
+              ><img
+                src="IMAGES/Flowers/Get well soon/1.png"
+                alt="Multi Color Bouquet"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Multi Color Bouquet</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱4,590.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="getwellsoon">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Pink Mix Bouquet"
+              ><img
+                src="IMAGES/Flowers/Get well soon/2.png"
+                alt="Pink Mix Bouquet"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Pink Mix Bouquet</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱3,590.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="getwellsoon">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Basket Of Sun"
+              ><img
+                src="IMAGES/Flowers/Get well soon/3.png"
+                alt="Basket Of Sun"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Basket Of Sun</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱2,690.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="getwellsoon">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Yellow Flower Basket"
+              ><img
+                src="IMAGES/Flowers/Get well soon/4.png"
+                alt="Yellow Flower Basket"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Yellow Flower Basket</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱2,890.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="getwellsoon">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Garden Bouquet"
+              ><img
+                src="IMAGES/Flowers/Get well soon/5.png"
+                alt="Garden Bouquet"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Garden Bouquet</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱1,690.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="getwellsoon">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=My Sweet Basket"
+              ><img
+                src="IMAGES/Flowers/Get well soon/6.png"
+                alt="My Sweet Basket"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>My Sweet Basket</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱2,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="getwellsoon">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Better Days"
+              ><img src="IMAGES/Flowers/Get well soon/7.png" alt="Better Days"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Better Days</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱3,090.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="getwellsoon">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Fire Sunset"
+              ><img src="IMAGES/Flowers/Get well soon/8.png" alt="Fire Sunset"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Better Days</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱3,190.00</span
+              ><span class="sale-price">₱2,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="getwellsoon">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Sunshine Galore"
+              ><img
+                src="IMAGES/Flowers/Get well soon/9.png"
+                alt="Sunshine Galore"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Sunshine Galore</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱4,090.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="getwellsoon">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Dawn Sunflower and Fruites Basket"
+              ><img
+                src="IMAGES/Flowers/Get well soon/10.png"
+                alt="Dawn Sunflower and Fruites Basket"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Sunshine Galore</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱4,190.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <!-- ROMANTIC -->
+        <div class="shop-card" data-category="romantic">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Crimson Sun"
+              ><img src="IMAGES/Flowers/Romantic/2.png" alt="Crimson Sun"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Crimson Sun</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱3,090.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="romantic">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Beautiful You"
+              ><img src="IMAGES/Flowers/Romantic/5.png" alt="Beautiful You"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Beautiful You</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱3,090.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="romantic">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=A Lifetime With You"
+              ><img
+                src="IMAGES/Flowers/Romantic/9.png"
+                alt="A Lifetime With You"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>A Lifetime With You</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱4,590.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="romantic">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=A Sunny Surprise Love Bundle"
+              ><img
+                src="IMAGES/Flowers/Romantic/10.png"
+                alt="A Sunny Surprise Love Bundle"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>A Sunny Surprise Love Bundle</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱4,690.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <!-- THANK YOU -->
+        <div class="shop-card" data-category="thankyou">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Red Honesty"
+              ><img src="IMAGES/Flowers/Thank you/1.png" alt="Red Honesty"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Red Honesty</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱3,690.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="thankyou">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Peachie"
+              ><img src="IMAGES/Flowers/Thank you/2.png" alt="Peachie"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Peachie</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱3,590.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="thankyou">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Fire Sunset"
+              ><img src="IMAGES/Flowers/Thank you/3.png" alt="Fire Sunset"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Fire Sunset</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱2,790.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="thankyou">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Purple Dreams"
+              ><img src="IMAGES/Flowers/Thank you/4.png" alt="Purple Dreams"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Purple Dreams</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱3,190.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="thankyou">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Carmelite Tulips"
+              ><img src="IMAGES/Flowers/Thank you/5.png" alt="Carmelite Tulips"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Carmelite Tulips</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱2,690.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="thankyou">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Peach Perfect"
+              ><img src="IMAGES/Flowers/Thank you/6.png" alt="Peach Perfect"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Carmelite Tulips</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱3,590.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="thankyou">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Peach Perfect"
+              ><img src="IMAGES/Flowers/Thank you/7.png" alt="Peach Perfect"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Peach Perfect</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱3,590.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="thankyou">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Darling Devotion"
+              ><img src="IMAGES/Flowers/Thank you/8.png" alt="Darling Devotion"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>Peach Perfect</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱3,190.00</span
+              ><span class="sale-price">₱2,490.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="thankyou">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Candy Rush"
+              ><img src="IMAGES/Flowers/Thank you/9.png" alt="Candy Rush"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>My Princess</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱3,190.00</span
+              ><span class="sale-price">₱2,990.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+
+        <div class="shop-card" data-category="thankyou">
+          <div class="shop-img-wrapper">
+            <a href="Product.html?name=Sunshine Galore"
+              ><img src="IMAGES/Flowers/Thank you/10.png" alt="Sunshine Galore"
+            /></a>
+          </div>
+          <div class="shop-info">
+            <h5>My Princess</h5>
+            <div class="stars">
+              <span>★★★★★</span><span class="review-count">(6)</span>
+            </div>
+            <div class="price">
+              <span class="original-price">₱5,190.00</span
+              ><span class="sale-price">₱4,090.00 PHP</span>
+            </div>
+          </div>
+          <button class="quick-add">Add to cart</button>
+        </div>
+        <!--ADD MORE PRODUCTS HERE by copying a shop-card block-->
+      </div>
+    </section>
+
+    <!--FOOTER-->
+    <footer id="Footer">
+      <div class="footer-logo">
+        <img src="IMAGES/Logo/Logo.png" class="footer-logo-img" />
+      </div>
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Shop.html">Shop</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+      <div class="footer-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 - All Rights Reserved Fleur Haven</p>
+      </div>
+    </footer>
+
+    <!--JAVASCRIPT-->
+    <script src="fleur-data.js"></script>
+    <script src="account-dropdown.js"></script>
+    <script src="script.js"></script>
+    <script src="cart.js"></script>
+    <script>
+      // Show stock indicators on all shop cards
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".shop-card").forEach(function (card) {
+          var nameEl = card.querySelector("h5");
+          if (!nameEl) return;
+          var name = nameEl.textContent.trim();
+          var qty = getStock(name);
+          var btn = card.querySelector(".quick-add");
+          if (!btn) return;
+
+          // Add stock badge
+          var badge = document.createElement("span");
+          badge.className = "stock-badge";
+          badge.style.cssText =
+            'display:block;font-size:11px;text-align:center;margin-bottom:4px;font-family:"Jost",sans-serif;font-weight:300;';
+
+          if (qty === 0) {
+            badge.textContent = "Out of Stock";
+            badge.style.color = "#c62828";
+            btn.disabled = true;
+            btn.style.opacity = "0.5";
+            btn.style.cursor = "not-allowed";
+            btn.textContent = "Out of Stock";
+          } else if (qty <= 5) {
+            badge.textContent = "Only " + qty + " left!";
+            badge.style.color = "#e65100";
+          } else {
+            badge.textContent = qty + " in stock";
+            badge.style.color = "#8a7e6e";
+          }
+          btn.parentNode.insertBefore(badge, btn);
+        });
+      });
+    </script>
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const navbar = document.getElementById("navbar");
+
+      hamburger.addEventListener("click", () => {
+        navbar.classList.toggle("open");
+        hamburger.classList.toggle("fa-bars");
+        hamburger.classList.toggle("fa-xmark");
+      });
+
+      // Optional: close navbar when a link is clicked
+      navbar.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navbar.classList.remove("open");
+        });
+      });
+    </script>
+  </body>
+</html>

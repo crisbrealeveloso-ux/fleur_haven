@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLEUR HAVEN</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script src="toast.js"></script>
+  </head>
+  <body>
+    <!--HEADER-->
+    <section id="Header">
+      <a href="#"><img src="IMAGES/Logo/Logo.png" class="Logo" /></a>
+      <div class="header-icons">
+        <div class="account-dropdown-wrap" id="accountDropdownWrap">
+          <a href="Account.html" class="account-icon" id="accountDropdownBtn">
+            <i class="fa-solid fa-user"></i>
+          </a>
+          <div class="account-dropdown-panel" id="accountDropdownPanel"></div>
+        </div>
+        <a href="Cart.html" class="bag-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </a>
+        <!-- Hamburger moved here -->
+        <i id="hamburger" class="fas fa-bars"></i>
+      </div>
+      <div>
+        <ul id="navbar">
+          <li><a class="active" href="index.html">HOME</a></li>
+          <li><a href="Shop.html">SHOP</a></li>
+          <li><a href="About.html">ABOUT</a></li>
+          <li><a href="Contact.html">CONTACT</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!--PRODUCT DETAIL-->
+    <section id="ProductDetail">
+      <div class="product-detail-img">
+        <img id="detailImg" src="" alt="" />
+      </div>
+      <div class="product-detail-info">
+        <h2 id="detailName"></h2>
+        <div class="product-price-row">
+          <span class="original-price" id="detailOriginal"></span>
+          <span class="sale-price" id="detailSale"></span>
+        </div>
+        <p class="product-desc" id="detailDesc"></p>
+        <div class="quantity-wrapper">
+          <p class="quantity-label">Quantity</p>
+          <div class="quantity-control">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <span id="qtyValue">1</span>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+        <button class="add-to-cart-detail">Add to Cart</button>
+        <div class="payment-icons">
+          <img src="IMAGES/payment logo/GCash_Logo.png" alt="GCash_Logo" />
+          <img src="IMAGES/payment logo/mastercard.png" alt="mastercard" />
+          <img src="IMAGES/payment logo/visa.png" alt="visa" />
+          <img src="IMAGES/payment logo/maya.jpg" alt="maya" />
+          <img src="IMAGES/payment logo/Apple Pay.png" alt="Apple Pay" />
+          <img src="IMAGES/payment logo/bpi.png" alt="bpi" />
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section style="max-width: 860px; margin: 0 auto; padding: 48px 24px 80px">
+      <h3
+        style="
+          font-family: &quot;Jost&quot;, sans-serif;
+          font-size: 32px;
+          font-weight: 300;
+          color: #1a1a1a;
+          margin-bottom: 8px;
+        "
+      >
+        Customer Reviews
+      </h3>
+      <div
+        id="reviewSummary"
+        style="
+          margin-bottom: 24px;
+          font-family: &quot;Jost&quot;, sans-serif;
+          font-size: 13px;
+          color: #888;
+        "
+      ></div>
+      <div id="reviewsList"></div>
+    </section>
+
+    <!--FOOTER-->
+    <footer id="Footer">
+      <div class="footer-logo">
+        <img src="IMAGES/Logo/Logo.png" class="footer-logo-img" />
+      </div>
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Shop.html">Shop</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+      <div class="footer-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 - All Rights Reserved Fleur Haven</p>
+      </div>
+    </footer>
+
+    <script src="fleur-data.js"></script>
+    <script src="account-dropdown.js"></script>
+    <script src="script.js"></script>
+    <script src="cart.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var params = new URLSearchParams(window.location.search);
+        var name = params.get("name");
+        if (!name) return;
+
+        // Stock info
+        var qty = getStock(name);
+        var stockEl = document.getElementById("productStockInfo");
+        if (stockEl) {
+          if (qty === 0) {
+            stockEl.innerHTML =
+              '<span style="color:#c62828;"><i class="fa-solid fa-ban" style="margin-right:6px;"></i>Out of Stock</span>';
+            var addBtn = document.querySelector(".add-to-cart-detail");
+            if (addBtn) {
+              addBtn.disabled = true;
+              addBtn.style.opacity = "0.5";
+              addBtn.style.cursor = "not-allowed";
+              addBtn.textContent = "Out of Stock";
+            }
+          } else if (qty <= 5) {
+            stockEl.innerHTML =
+              '<span style="color:#e65100;"><i class="fa-solid fa-triangle-exclamation" style="margin-right:6px;"></i>Only ' +
+              qty +
+              " left — order soon!</span>";
+          } else {
+            stockEl.innerHTML =
+              '<span style="color:#8a7e6e;"><i class="fa-solid fa-check" style="margin-right:6px;"></i>' +
+              qty +
+              " in stock</span>";
+          }
+        }
+
+        // Reviews
+        renderProductReviews(name);
+      });
+
+      function renderProductReviews(productName) {
+        var revs = getProductReviews(productName);
+        var info = getAverageRating(productName);
+        var summaryEl = document.getElementById("reviewSummary");
+        var listEl = document.getElementById("reviewsList");
+
+        if (summaryEl) {
+          if (info.count > 0) {
+            var stars =
+              "★".repeat(Math.round(info.avg)) +
+              "☆".repeat(5 - Math.round(info.avg));
+            summaryEl.innerHTML =
+              '<span style="color:#f4b942;font-size:18px;">' +
+              stars +
+              '</span> <span style="color:#1a1a1a;font-size:16px;font-weight:500;">' +
+              info.avg +
+              '</span> <span style="color:#888;">out of 5 · ' +
+              info.count +
+              " review" +
+              (info.count !== 1 ? "s" : "") +
+              "</span>";
+          } else {
+            summaryEl.textContent =
+              "No reviews yet — be the first to share your experience!";
+          }
+        }
+
+        if (!listEl) return;
+        if (!revs.length) {
+          listEl.innerHTML =
+            '<p style="color:#bbb;font-size:13px;font-family:Jost,sans-serif;font-weight:300;padding:24px 0;">Reviews will appear here after customers receive their orders.</p>';
+          return;
+        }
+
+        listEl.innerHTML = revs
+          .map(function (r) {
+            var stars = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
+            var date = new Date(r.date).toLocaleDateString("en-PH", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            });
+            var initial = r.reviewer ? r.reviewer.charAt(0).toUpperCase() : "?";
+            return (
+              '<div style="padding:20px 0;border-bottom:1px solid #eae8e2;">' +
+              '<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">' +
+              '<div style="width:36px;height:36px;border-radius:50%;background:#e6e4de;display:flex;align-items:center;justify-content:center;font-family:Jost,sans-serif;font-size:14px;font-weight:500;color:#8a7e6e;">' +
+              initial +
+              "</div>" +
+              "<div>" +
+              '<div style="font-size:13px;font-weight:500;color:#1a1a1a;">' +
+              r.reviewer +
+              "</div>" +
+              '<div style="font-size:11px;color:#bbb;">' +
+              date +
+              "</div>" +
+              "</div>" +
+              '<div style="margin-left:auto;color:#f4b942;font-size:14px;">' +
+              stars +
+              "</div>" +
+              "</div>" +
+              '<p style="font-size:13px;font-weight:300;color:#555;line-height:1.7;font-family:Jost,sans-serif;">' +
+              r.comment +
+              "</p>" +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+    </script>
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const navbar = document.getElementById("navbar");
+
+      hamburger.addEventListener("click", () => {
+        navbar.classList.toggle("open");
+        hamburger.classList.toggle("fa-bars");
+        hamburger.classList.toggle("fa-xmark");
+      });
+
+      // Optional: close navbar when a link is clicked
+      navbar.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navbar.classList.remove("open");
+        });
+      });
+    </script>
+  </body>
+</html>

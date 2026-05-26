@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLEUR HAVEN</title>
+    <!--FONTS-->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <!--CSS-->
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script src="toast.js"></script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+  </head>
+  <body>
+    <!--HEADER-->
+    <section id="Header">
+      <a href="#"><img src="IMAGES/Logo/Logo.png" class="Logo" /></a>
+      <div class="header-icons">
+        <div class="account-dropdown-wrap" id="accountDropdownWrap">
+          <a href="Account.html" class="account-icon" id="accountDropdownBtn">
+            <i class="fa-solid fa-user"></i>
+          </a>
+          <div class="account-dropdown-panel" id="accountDropdownPanel"></div>
+        </div>
+        <a href="Cart.html" class="bag-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </a>
+        <!-- Hamburger moved here -->
+        <i id="hamburger" class="fas fa-bars"></i>
+      </div>
+      <div>
+        <ul id="navbar">
+          <li><a class="active" href="index.html">HOME</a></li>
+          <li><a href="Shop.html">SHOP</a></li>
+          <li><a href="About.html">ABOUT</a></li>
+          <li><a href="Contact.html">CONTACT</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!--HERO-->
+    <section id="Hero">
+      <h1>We Tell Stories</h1>
+      <h1>With Gifts</h1>
+      <a href="Shop.html" class="shop-now-button">Shop Now</a>
+    </section>
+
+    <!--FEATURE-->
+    <section id="Feature" class="section-padding1">
+      <div class="feature-box">
+        <a href="#"><img src="IMAGES/Feature/1.png" class="feature-image" /></a>
+        <p>Same Day Delivery</p>
+      </div>
+      <div class="feature-box">
+        <a href="#"><img src="IMAGES/Feature/2.png" class="feature-image" /></a>
+        <p>Shipping to Philippines</p>
+      </div>
+      <div class="feature-box">
+        <a href="#"><img src="IMAGES/Feature/3.png" class="feature-image" /></a>
+        <p>Last up to 7 days</p>
+      </div>
+    </section>
+
+    <!--PRODUCTS SWIPER-->
+    <section id="Products">
+      <h2>Fleur Haven</h2>
+      <p>FLOWERS</p>
+      <div class="swiper-container-wrapper">
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="container swiper">
+          <div class="slider-wrapper">
+            <div class="swiper-wrapper">
+              <div class="Product swiper-slide">
+                <a href="Product.html?name=Sweet Heart">
+                  <img src="IMAGES/Flowers/Home page/1.png" alt="" />
+                </a>
+                <div class="Description">
+                  <h5>Sweet Heart</h5>
+                  <div class="stars">
+                    <span>★★★★★</span><span class="review-count">(6)</span>
+                  </div>
+                  <div class="price">
+                    <span class="original-price">₱4,990.00</span
+                    ><span class="sale-price">₱3,990.00 PHP</span>
+                  </div>
+                </div>
+                <button class="add-to-cart">Add to cart</button>
+              </div>
+
+              <div class="Product swiper-slide">
+                <a href="Product.html?name=Pink Bubbles">
+                  <img src="IMAGES/Flowers/Home page/2.png" alt="" />
+                </a>
+                <div class="Description">
+                  <h5>Pink Bubbles</h5>
+                  <div class="stars">
+                    <span>★★★★★</span><span class="review-count">(6)</span>
+                  </div>
+                  <div class="price">
+                    <span class="original-price">₱4,190.00</span
+                    ><span class="sale-price">₱3,990.00 PHP</span>
+                  </div>
+                </div>
+                <button class="add-to-cart">Add to cart</button>
+              </div>
+
+              <div class="Product swiper-slide">
+                <a href="Product.html?name=Into You">
+                  <img src="IMAGES/Flowers/Home page/3.png" alt="Into You" />
+                </a>
+                <div class="Description">
+                  <h5>Into You</h5>
+                  <div class="stars">
+                    <span>★★★★★</span><span class="review-count">(6)</span>
+                  </div>
+                  <div class="price">
+                    <span class="original-price">₱4,890.00</span
+                    ><span class="sale-price">₱4,390.00 PHP</span>
+                  </div>
+                </div>
+                <button class="add-to-cart">Add to cart</button>
+              </div>
+
+              <div class="Product swiper-slide">
+                <a href="Product.html?name=Darling Devotion">
+                  <img src="IMAGES/Flowers/Home page/4.png" alt="" />
+                </a>
+                <div class="Description">
+                  <h5>Darling Devotion</h5>
+                  <div class="stars">
+                    <span>★★★★★</span><span class="review-count">(6)</span>
+                  </div>
+                  <div class="price">
+                    <span class="original-price">₱5,390.00</span
+                    ><span class="sale-price">₱4,590.00 PHP</span>
+                  </div>
+                </div>
+                <button class="add-to-cart">Add to cart</button>
+              </div>
+
+              <div class="Product swiper-slide">
+                <a href="Product.html?name=Candy Rush">
+                  <img src="IMAGES/Flowers/Home page/5.png" alt="" />
+                </a>
+                <div class="Description">
+                  <h5>Candy Rush</h5>
+                  <div class="stars">
+                    <span>★★★★★</span><span class="review-count">(6)</span>
+                  </div>
+                  <div class="price">
+                    <span class="original-price">₱4,890.00</span
+                    ><span class="sale-price">₱3,990.00 PHP</span>
+                  </div>
+                </div>
+                <button class="add-to-cart">Add to cart</button>
+              </div>
+
+              <div class="Product swiper-slide">
+                <a href="Product.html?name=Blush Rose">
+                  <img src="IMAGES/Flowers/Home page/6.png" alt="" />
+                </a>
+                <div class="Description">
+                  <h5>Blush Rose</h5>
+                  <div class="stars">
+                    <span>★★★★★</span><span class="review-count">(6)</span>
+                  </div>
+                  <div class="price">
+                    <span class="original-price">₱4,890.00</span
+                    ><span class="sale-price">₱3,890.00 PHP</span>
+                  </div>
+                </div>
+                <button class="add-to-cart">Add to cart</button>
+              </div>
+
+              <div class="Product swiper-slide">
+                <a href="Product.html?name=Blushed">
+                  <img src="IMAGES/Flowers/Home page/7.png" alt="" />
+                </a>
+                <div class="Description">
+                  <h5>Blushed</h5>
+                  <div class="stars">
+                    <span>★★★★★</span><span class="review-count">(6)</span>
+                  </div>
+                  <div class="price">
+                    <span class="original-price">₱5,390.00</span
+                    ><span class="sale-price">₱3,990.00 PHP</span>
+                  </div>
+                </div>
+                <button class="add-to-cart">Add to cart</button>
+              </div>
+
+              <div class="Product swiper-slide">
+                <a href="Product.html?name=Be Mine">
+                  <img src="IMAGES/Flowers/Home page/8.png" alt="" />
+                </a>
+                <div class="Description">
+                  <h5>Be Mine</h5>
+                  <div class="stars">
+                    <span>★★★★★</span><span class="review-count">(6)</span>
+                  </div>
+                  <div class="price">
+                    <span class="original-price">₱4,800.00</span
+                    ><span class="sale-price">₱3,990.00 PHP</span>
+                  </div>
+                </div>
+                <button class="add-to-cart">Add to cart</button>
+              </div>
+
+              <div class="Product swiper-slide">
+                <a href="Product.html?name=Belle">
+                  <img src="IMAGES/Flowers/Home page/9.png" alt="" />
+                </a>
+                <div class="Description">
+                  <h5>Belle</h5>
+                  <div class="stars">
+                    <span>★★★★★</span><span class="review-count">(6)</span>
+                  </div>
+                  <div class="price">
+                    <span class="original-price">₱5,990.00</span
+                    ><span class="sale-price">₱5,200.00 PHP</span>
+                  </div>
+                </div>
+                <button class="add-to-cart">Add to cart</button>
+              </div>
+
+              <div class="Product swiper-slide">
+                <a href="Product.html?name=Amalia">
+                  <img src="IMAGES/Flowers/Home page/10.png" alt="" />
+                </a>
+                <div class="Description">
+                  <h5>Amalia</h5>
+                  <div class="stars">
+                    <span>★★★★★</span><span class="review-count">(6)</span>
+                  </div>
+                  <div class="price">
+                    <span class="original-price">₱7,990.00</span
+                    ><span class="sale-price">₱6,990.00 PHP</span>
+                  </div>
+                </div>
+                <button class="add-to-cart">Add to cart</button>
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </div>
+      <!-- VIEW ALL BUTTON -->
+      <div class="view-all-wrapper">
+        <a href="Shop.html" class="view-all-btn">View All</a>
+      </div>
+    </section>
+
+    <!--SHOP BY OCCASION-->
+    <section id="Ocation" class="section-padding1">
+      <div class="occasion-header"></div>
+      <div class="occasion-grid">
+        <a href="Shop.html?category=anniversary" class="occasion-card">
+          <img src="IMAGES/anniversary collection.png" alt="Anniversary" />
+          <p class="occasion-link">Anniversary Collection</p>
+        </a>
+
+        <a href="Shop.html?category=birthday" class="occasion-card">
+          <img src="IMAGES/birthday collection.png" alt="Birthday" />
+          <p class="occasion-link">Birthday Collection</p>
+        </a>
+
+        <a href="Shop.html?category=congratulatory" class="occasion-card">
+          <img
+            src="IMAGES/congratulatory collection.png"
+            alt="Congratulatory"
+          />
+          <p class="occasion-link">Congratulatory Collection</p>
+        </a>
+
+        <a href="Shop.html?category=sympathy" class="occasion-card">
+          <img
+            src="IMAGES/sympathy and funeral collection.png"
+            alt="Sympathy"
+          />
+          <p class="occasion-link">Sympathy and Funeral Collection</p>
+        </a>
+
+        <a href="Shop.html?category=thankyou" class="occasion-card">
+          <img src="IMAGES/thank you collection.png" alt="Thank You" />
+          <p class="occasion-link">Thank You Collection</p>
+        </a>
+
+        <a href="Shop.html?category=apology" class="occasion-card">
+          <img src="IMAGES/apology collection.png" alt="Apology" />
+          <p class="occasion-link">Apology Collection</p>
+        </a>
+
+        <a href="Shop.html?category=getwellsoon" class="occasion-card">
+          <img src="IMAGES/Get Well Soon collection.png" alt="Get Well Soon" />
+          <p class="occasion-link">Get Well Soon Collection</p>
+        </a>
+
+        <a href="Shop.html?category=romantic" class="occasion-card">
+          <img src="IMAGES/romantic collection.png" alt="Romantic" />
+          <p class="occasion-link">Romantic Collection</p>
+        </a>
+      </div>
+    </section>
+
+    <!--FOOTER-->
+    <footer id="Footer">
+      <div class="footer-logo">
+        <img src="IMAGES/Logo/Logo.png" class="footer-logo-img" />
+      </div>
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Shop.html">Shop</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+      <div class="footer-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 - All Rights Reserved Fleur Haven</p>
+      </div>
+    </footer>
+
+    <!--SWIPER JS-->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <!--JAVASCRIPT-->
+    <script src="fleur-data.js"></script>
+    <script src="script.js"></script>
+    <script src="cart.js"></script>
+    <script src="account-dropdown.js"></script>
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const navbar = document.getElementById("navbar");
+
+      hamburger.addEventListener("click", () => {
+        navbar.classList.toggle("open");
+        hamburger.classList.toggle("fa-bars");
+        hamburger.classList.toggle("fa-xmark");
+      });
+
+      // Optional: close navbar when a link is clicked
+      navbar.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navbar.classList.remove("open");
+        });
+      });
+    </script>
+  </body>
+</html>

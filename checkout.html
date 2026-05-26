@@ -1,0 +1,1939 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout — FLEUR HAVEN</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #f7f5f0;
+        font-family: "Jost", sans-serif;
+      }
+
+      .checkout-wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 60px 24px 80px;
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 40px;
+        align-items: start;
+      }
+
+      .checkout-form-section h2 {
+        font-family: "Jost", sans-serif;
+        font-size: 38px;
+        font-weight: 500;
+        color: #1a1a1a;
+        margin-bottom: 8px;
+      }
+      .checkout-form-section .subtitle {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #8a7e6e;
+        margin-bottom: 40px;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #888;
+        margin-bottom: 8px;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 14px 16px;
+        background: #fcfbf7;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: "Jost", sans-serif;
+        font-size: 14px;
+        color: #1a1a1a;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        outline: none;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: #1a1a1a;
+        box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.06);
+      }
+      .form-group input.error {
+        border-color: #c62828;
+      }
+      .form-group textarea {
+        resize: none;
+        height: 80px;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .section-divider {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #1a1a1a;
+        margin: 32px 0 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .section-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #e0ddd7;
+      }
+
+      /* ── PAYMENT OPTIONS ── */
+      .payment-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .payment-opt {
+        padding: 16px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #fcfbf7;
+        transition: all 0.2s;
+      }
+      .payment-opt:hover {
+        border-color: #1a1a1a;
+      }
+      .payment-opt.active {
+        border-color: #1a1a1a;
+        background: #f0efeb;
+        box-shadow: 0 0 0 2px rgba(26, 26, 26, 0.08);
+      }
+      .payment-opt input[type="radio"] {
+        display: none;
+      }
+      .payment-opt-icon {
+        font-size: 20px;
+        color: #555;
+      }
+      .payment-opt-label {
+        font-size: 13px;
+        font-weight: 400;
+        color: #1a1a1a;
+      }
+      .payment-opt-sub {
+        font-size: 11px;
+        color: #888;
+        margin-top: 2px;
+      }
+
+      /* ── PAYMENT DETAIL PANELS ── */
+      .payment-panel {
+        display: none;
+        margin-top: 20px;
+        background: #fcfbf7;
+        border: 1px solid #e0ddd7;
+        border-radius: 12px;
+        padding: 24px;
+        animation: slideDown 0.25s ease;
+      }
+      .payment-panel.show {
+        display: block;
+      }
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .panel-title {
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #8a7e6e;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .panel-title i {
+        font-size: 16px;
+        color: #1a1a1a;
+      }
+
+      /* GCash / Maya — show QR + number */
+      .ewallet-layout {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+      }
+      .qr-box {
+        width: 110px;
+        height: 110px;
+        border: 2px solid #e0ddd7;
+        border-radius: 10px;
+        background: #fff;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 6px;
+        color: #bbb;
+        font-size: 10px;
+        text-align: center;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .qr-box i {
+        font-size: 36px;
+        color: #ccc;
+      }
+      .ewallet-info {
+        flex: 1;
+      }
+      .ewallet-number {
+        font-size: 22px;
+        font-weight: 500;
+        color: #1a1a1a;
+        letter-spacing: 2px;
+        margin-bottom: 4px;
+      }
+      .ewallet-name {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 16px;
+      }
+      .amount-due {
+        background: #f0efeb;
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-size: 13px;
+        color: #555;
+        display: flex;
+        justify-content: space-between;
+      }
+      .amount-due strong {
+        color: #1a1a1a;
+        font-size: 16px;
+      }
+
+      .ref-upload-area {
+        margin-top: 16px;
+        border: 1.5px dashed #ccc;
+        border-radius: 8px;
+        padding: 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.2s;
+        background: #fafaf7;
+      }
+      .ref-upload-area:hover {
+        border-color: #1a1a1a;
+      }
+      .ref-upload-area i {
+        font-size: 22px;
+        color: #bbb;
+        margin-bottom: 6px;
+        display: block;
+      }
+      .ref-upload-area p {
+        font-size: 12px;
+        color: #999;
+        line-height: 1.5;
+      }
+      .ref-upload-area input[type="file"] {
+        display: none;
+      }
+      .upload-preview {
+        margin-top: 10px;
+        display: none;
+        align-items: center;
+        gap: 10px;
+        background: #f0efeb;
+        padding: 10px 14px;
+        border-radius: 8px;
+      }
+      .upload-preview i {
+        color: #1a1a1a;
+      }
+      .upload-preview span {
+        font-size: 12px;
+        color: #333;
+        flex: 1;
+      }
+      .upload-preview button {
+        background: none;
+        border: none;
+        color: #c62828;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .ref-input-row {
+        margin-top: 14px;
+      }
+      .ref-input-row label {
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #888;
+        display: block;
+        margin-bottom: 6px;
+      }
+      .ref-input-row input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: "Jost", sans-serif;
+        font-size: 14px;
+        color: #1a1a1a;
+        background: #fcfbf7;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .ref-input-row input:focus {
+        border-color: #1a1a1a;
+        box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.06);
+      }
+
+      /* Bank Transfer */
+      .bank-details-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .bank-field {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        background: #f7f5f0;
+        border-radius: 8px;
+        border: 1px solid #e8e6e0;
+      }
+      .bank-field-label {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #999;
+      }
+      .bank-field-value {
+        font-size: 14px;
+        font-weight: 500;
+        color: #1a1a1a;
+      }
+      .copy-btn {
+        background: none;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 5px 10px;
+        font-size: 11px;
+        cursor: pointer;
+        color: #666;
+        font-family: "Jost", sans-serif;
+        transition: all 0.2s;
+        margin-left: 12px;
+      }
+      .copy-btn:hover {
+        background: #1a1a1a;
+        color: #fff;
+        border-color: #1a1a1a;
+      }
+      .copy-btn.copied {
+        background: #4caf50;
+        color: #fff;
+        border-color: #4caf50;
+      }
+
+      /* COD note */
+      .cod-note {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        background: #f0f7f0;
+        border: 1px solid #c8e6c9;
+        border-radius: 10px;
+        padding: 18px;
+      }
+      .cod-note i {
+        color: #388e3c;
+        font-size: 20px;
+        margin-top: 2px;
+      }
+      .cod-note p {
+        font-size: 13px;
+        color: #2e7d32;
+        line-height: 1.6;
+      }
+
+      /* ── PLACE ORDER ── */
+      .place-order-btn {
+        width: 100%;
+        margin-top: 28px;
+        padding: 18px;
+        background: #1a1a1a;
+        color: #fcfbf7;
+        border: none;
+        border-radius: 10px;
+        font-family: "Jost", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          background 0.25s,
+          transform 0.15s;
+      }
+      .place-order-btn:hover {
+        background: #8a7e6e;
+        transform: translateY(-1px);
+      }
+      .place-order-btn:disabled {
+        background: #bbb;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* ── ORDER SUMMARY ── */
+      .order-summary {
+        background: #fcfbf7;
+        border: 1px solid #eae8e2;
+        border-radius: 14px;
+        padding: 32px;
+        position: sticky;
+        top: 100px;
+      }
+      .order-summary h3 {
+        font-family: "Jost", sans-serif;
+        font-size: 24px;
+        font-weight: 300;
+        color: #1a1a1a;
+        margin-bottom: 24px;
+      }
+      .summary-item {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0efeb;
+      }
+      .summary-item-img {
+        width: 58px;
+        height: 58px;
+        border-radius: 8px;
+        background: #e6e4de;
+        overflow: visible;
+        flex-shrink: 0;
+        position: relative;
+      }
+      .summary-item-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .qty-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #1a1a1a;
+        color: #fff;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .summary-item-name {
+        font-size: 13px;
+        font-weight: 400;
+        color: #1a1a1a;
+        flex: 1;
+        line-height: 1.4;
+      }
+      .summary-item-price {
+        font-size: 13px;
+        font-weight: 400;
+        color: #1a1a1a;
+      }
+      .summary-totals {
+        margin-top: 20px;
+      }
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: #555;
+        margin-bottom: 10px;
+      }
+      .total-row.grand {
+        font-size: 17px;
+        font-weight: 500;
+        color: #1a1a1a;
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid #eae8e2;
+      }
+
+      /* ── CONFIRMATION OVERLAY ── */
+      .confirm-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(247, 245, 240, 0.97);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 32px;
+        animation: fadeIn 0.4s ease;
+        overflow-y: auto;
+      }
+      .confirm-overlay.show {
+        display: flex;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .confirm-icon {
+        width: 80px;
+        height: 80px;
+        background: #1a1a1a;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+        animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+      }
+      @keyframes popIn {
+        from {
+          transform: scale(0);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .confirm-icon i {
+        color: #fcfbf7;
+        font-size: 32px;
+      }
+      .confirm-overlay h2 {
+        font-family: "Jost", sans-serif;
+        font-size: 44px;
+        font-weight: 300;
+        color: #1a1a1a;
+        margin-bottom: 12px;
+      }
+      .confirm-overlay p {
+        font-size: 14px;
+        font-weight: 300;
+        color: #888;
+        max-width: 420px;
+        line-height: 1.7;
+        margin-bottom: 8px;
+      }
+      .order-id-tag {
+        display: inline-block;
+        background: #1a1a1a;
+        color: #fcfbf7;
+        padding: 8px 20px;
+        border-radius: 100px;
+        font-size: 13px;
+        letter-spacing: 2px;
+        margin: 16px 0 28px;
+      }
+      .confirm-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .btn-outline {
+        padding: 14px 28px;
+        background: transparent;
+        border: 1px solid #1a1a1a;
+        border-radius: 8px;
+        font-family: "Jost", sans-serif;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #1a1a1a;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-outline:hover {
+        background: #1a1a1a;
+        color: #fcfbf7;
+      }
+      .btn-dark {
+        padding: 14px 28px;
+        background: #1a1a1a;
+        border: 1px solid #1a1a1a;
+        border-radius: 8px;
+        font-family: "Jost", sans-serif;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #fcfbf7;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-dark:hover {
+        background: #8a7e6e;
+        border-color: #8a7e6e;
+      }
+
+      .status-tracker {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin: 20px 0 28px;
+        width: 100%;
+        max-width: 360px;
+        text-align: left;
+      }
+      .status-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .step-line-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .step-dot {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #e0ddd7;
+        border: 2px solid #e0ddd7;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+      }
+      .step-dot.done {
+        background: #1a1a1a;
+        border-color: #1a1a1a;
+        color: #fff;
+      }
+      .step-dot.active {
+        background: #fff;
+        border-color: #1a1a1a;
+      }
+      .step-connector {
+        width: 2px;
+        height: 28px;
+        background: #e0ddd7;
+        margin: 2px 0;
+      }
+      .step-connector.done {
+        background: #1a1a1a;
+      }
+      .step-info {
+        padding-top: 2px;
+        flex: 1;
+      }
+      .step-name {
+        font-size: 13px;
+        font-weight: 400;
+        color: #1a1a1a;
+      }
+      .step-time {
+        font-size: 11px;
+        color: #aaa;
+        margin-top: 2px;
+      }
+
+      @media (max-width: 768px) {
+        .checkout-wrap {
+          grid-template-columns: 1fr;
+        }
+        .order-summary {
+          position: static;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .payment-options {
+          grid-template-columns: 1fr;
+        }
+        .ewallet-layout {
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 799px) {
+        /* ── LAYOUT ── */
+        .checkout-wrap {
+          grid-template-columns: 1fr;
+          padding: 36px 16px 60px;
+          gap: 28px;
+        }
+
+        /* ── FORM SECTION ── */
+        .checkout-form-section h2 {
+          font-size: 28px;
+        }
+        .checkout-form-section .subtitle {
+          margin-bottom: 28px;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+          font-size: 16px; /* prevents iOS auto-zoom */
+        }
+
+        /* ── PAYMENT OPTIONS ── */
+        .payment-options {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .payment-opt {
+          padding: 14px;
+        }
+
+        /* ── EWALLET PANEL ── */
+        .ewallet-layout {
+          flex-direction: column;
+          gap: 16px;
+        }
+        .qr-box {
+          width: 100%;
+          height: 120px;
+        }
+        .ewallet-number {
+          font-size: 18px;
+        }
+
+        /* ── BANK DETAILS ── */
+        .bank-field {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .copy-btn {
+          margin-left: 0;
+        }
+
+        /* ── ORDER SUMMARY ── */
+        .order-summary {
+          position: static;
+          padding: 24px 16px;
+          border-radius: 10px;
+          /* move summary above form on mobile */
+          order: -1;
+          margin-top: 100px;
+        }
+        .order-summary h3 {
+          font-size: 20px;
+          margin-bottom: 16px;
+        }
+        .summary-item-img {
+          width: 48px;
+          height: 48px;
+        }
+        .summary-item-name {
+          font-size: 12px;
+        }
+        .summary-item-price {
+          font-size: 12px;
+        }
+        .total-row.grand {
+          font-size: 15px;
+        }
+
+        /* ── PLACE ORDER ── */
+        .place-order-btn {
+          margin-top: 20px;
+          padding: 16px;
+          font-size: 13px;
+        }
+
+        /* ── CONFIRMATION OVERLAY ── */
+        .confirm-overlay {
+          padding: 40px 20px;
+          justify-content: flex-start;
+          padding-top: 60px;
+        }
+        .confirm-overlay h2 {
+          font-size: 32px;
+        }
+        .confirm-overlay p {
+          font-size: 13px;
+        }
+        .confirm-icon {
+          width: 64px;
+          height: 64px;
+        }
+        .confirm-icon i {
+          font-size: 26px;
+        }
+        .confirm-actions {
+          flex-direction: column;
+          width: 100%;
+        }
+        .btn-outline,
+        .btn-dark {
+          width: 100%;
+          text-align: center;
+          padding: 14px 20px;
+        }
+
+        /* ── STATUS TRACKER (confirmation) ── */
+        .status-tracker {
+          max-width: 100%;
+        }
+        .step-name {
+          font-size: 12px;
+        }
+        .step-time {
+          font-size: 10px;
+        }
+      }
+      #navbar {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        background: #fcfbf7;
+        z-index: 999;
+
+        transform: translateY(-110%);
+        visibility: hidden;
+
+        margin: 0;
+        padding: 20px 0;
+      }
+
+      #navbar.open {
+        transform: translateY(0);
+        visibility: visible;
+      }
+      /* ── TOAST NOTIFICATION ── */
+      .toast-container {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        pointer-events: none;
+      }
+
+      .toast {
+        background: #1a1a1a;
+        color: #fcfbf7;
+        padding: 14px 18px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 260px;
+        max-width: 340px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+        pointer-events: all;
+        animation: toastIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+
+      .toast.removing {
+        animation: toastOut 0.28s ease forwards;
+      }
+
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes toastOut {
+        from {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        to {
+          opacity: 0;
+          transform: translateY(10px) scale(0.95);
+        }
+      }
+
+      .toast-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 14px;
+        color: #fcfbf7;
+      }
+
+      /* variant icon colors */
+      .toast.success .toast-icon {
+        background: rgba(46, 125, 50, 0.35);
+        color: #81c784;
+      }
+      .toast.error .toast-icon {
+        background: rgba(198, 40, 40, 0.3);
+        color: #ef9a9a;
+      }
+      .toast.info .toast-icon {
+        background: rgba(21, 101, 192, 0.3);
+        color: #90caf9;
+      }
+
+      .toast-body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .toast-title {
+        font-family: "Jost", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        color: #fcfbf7;
+        letter-spacing: 0.3px;
+        margin-bottom: 2px;
+      }
+
+      .toast-message {
+        font-family: "Jost", sans-serif;
+        font-size: 11px;
+        font-weight: 300;
+        color: rgba(252, 251, 247, 0.6);
+        letter-spacing: 0.3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .toast-close {
+        background: none;
+        border: none;
+        color: rgba(252, 251, 247, 0.35);
+        font-size: 14px;
+        cursor: pointer;
+        padding: 2px;
+        flex-shrink: 0;
+        transition: color 0.2s;
+        line-height: 1;
+      }
+      .toast-close:hover {
+        color: #fcfbf7;
+      }
+
+      /* ── PROGRESS BAR ── */
+      .toast-progress {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.25);
+        border-radius: 0 0 12px 12px;
+        animation: toastProgress linear forwards;
+      }
+      .toast {
+        position: relative;
+        overflow: hidden;
+      }
+
+      @keyframes toastProgress {
+        from {
+          width: 100%;
+        }
+        to {
+          width: 0%;
+        }
+      }
+
+      /* ── MOBILE ── */
+      @media (max-width: 799px) {
+        .toast-container {
+          bottom: 16px;
+          right: 16px;
+          left: 16px;
+        }
+        .toast {
+          min-width: unset;
+          max-width: 100%;
+        }
+      }
+    </style>
+    <script src="toast.js"></script>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <!--HEADER-->
+    <section id="Header">
+      <a href="#"><img src="IMAGES/Logo/Logo.png" class="Logo" /></a>
+      <div class="header-icons">
+        <div class="account-dropdown-wrap" id="accountDropdownWrap">
+          <a href="Account.html" class="account-icon" id="accountDropdownBtn">
+            <i class="fa-solid fa-user"></i>
+          </a>
+          <div class="account-dropdown-panel" id="accountDropdownPanel"></div>
+        </div>
+        <a href="Cart.html" class="bag-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </a>
+        <!-- Hamburger moved here -->
+        <i id="hamburger" class="fas fa-bars"></i>
+      </div>
+      <div>
+        <ul id="navbar">
+          <li><a class="active" href="index.html">HOME</a></li>
+          <li><a href="Shop.html">SHOP</a></li>
+          <li><a href="About.html">ABOUT</a></li>
+          <li><a href="Contact.html">CONTACT</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ORDER CONFIRMED OVERLAY -->
+    <div class="confirm-overlay" id="confirmOverlay">
+      <div class="confirm-icon"><i class="fa-solid fa-check"></i></div>
+      <h2>Order Confirmed!</h2>
+      <p id="confirmMessage">
+        Thank you for your purchase. Your beautiful blooms are being prepared
+        with care.
+      </p>
+      <div class="order-id-tag" id="confirmOrderId">FH-000000</div>
+      <div class="status-tracker" id="statusTracker"></div>
+      <div class="confirm-actions">
+        <a href="Shop.html" class="btn-outline">Continue Shopping</a>
+        <a href="orders.html" class="btn-dark">Track My Orders</a>
+      </div>
+    </div>
+
+    <!-- CHECKOUT LAYOUT -->
+    <div class="checkout-wrap">
+      <!-- LEFT: FORM -->
+      <div class="checkout-form-section">
+        <h2>Checkout</h2>
+        <p class="subtitle">Delivery Details</p>
+
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="fieldName" placeholder="e.g. Maria Santos" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="fieldPhone" placeholder="09XX-XXX-XXXX" />
+          </div>
+          <div class="form-group">
+            <label>Email (optional)</label>
+            <input type="email" id="fieldEmail" placeholder="your@email.com" />
+          </div>
+        </div>
+
+        <div class="section-divider">Delivery Address</div>
+
+        <!-- Saved address banner -->
+        <div
+          id="savedAddrBanner"
+          style="
+            display: none;
+            background: #f4f2ee;
+            border: 1px solid #e0dbd3;
+            border-radius: 4px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 10px">
+            <i
+              class="fa-solid fa-location-dot"
+              style="color: #b8a898; font-size: 14px"
+            ></i>
+            <span
+              id="savedAddrPreview"
+              style="
+                font-family: &quot;Jost&quot;, sans-serif;
+                font-size: 13px;
+                color: #5a5246;
+              "
+            ></span>
+          </div>
+          <button
+            type="button"
+            onclick="applySavedAddress()"
+            style="
+              background: #1a1a1a;
+              color: #fff;
+              border: none;
+              padding: 8px 16px;
+              font-family: &quot;Jost&quot;, sans-serif;
+              font-size: 11px;
+              letter-spacing: 1px;
+              text-transform: uppercase;
+              cursor: pointer;
+              border-radius: 2px;
+              white-space: nowrap;
+              flex-shrink: 0;
+            "
+          >
+            Use This Address
+          </button>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>City / Municipality *</label>
+            <input type="text" id="fieldCity" placeholder="e.g. Butuan City" />
+          </div>
+          <div class="form-group">
+            <label>Barangay</label>
+            <input
+              type="text"
+              id="fieldBarangay"
+              placeholder="e.g. Brgy. Libertad"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Street / House No. / Landmark *</label>
+          <input
+            type="text"
+            id="fieldAddress"
+            placeholder="e.g. 123 Rizal St., near SM City"
+          />
+        </div>
+        <div class="form-group">
+          <label>Delivery Notes (optional)</label>
+          <textarea
+            id="fieldNotes"
+            placeholder="Any special instructions? e.g. leave at door, call upon arrival..."
+          ></textarea>
+        </div>
+
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            margin-top: -4px;
+          "
+        >
+          <input
+            type="checkbox"
+            id="saveAddressChk"
+            checked
+            style="
+              accent-color: #1a1a1a;
+              width: 15px;
+              height: 15px;
+              cursor: pointer;
+            "
+          />
+          <label
+            for="saveAddressChk"
+            style="
+              font-family: &quot;Jost&quot;, sans-serif;
+              font-size: 12px;
+              color: #8a7e6e;
+              cursor: pointer;
+              letter-spacing: 0.3px;
+            "
+          >
+            Save this address for next time
+          </label>
+        </div>
+
+        <div class="section-divider">Payment Method</div>
+
+        <div class="payment-options">
+          <label
+            class="payment-opt active"
+            onclick="selectPayment(this, 'cod')"
+          >
+            <input type="radio" name="payment" value="cod" checked />
+            <i class="fa-solid fa-money-bill payment-opt-icon"></i>
+            <div>
+              <div class="payment-opt-label">Cash on Delivery</div>
+              <div class="payment-opt-sub">Pay when received</div>
+            </div>
+          </label>
+          <label class="payment-opt" onclick="selectPayment(this, 'gcash')">
+            <input type="radio" name="payment" value="gcash" />
+            <i class="fa-solid fa-mobile-screen payment-opt-icon"></i>
+            <div>
+              <div class="payment-opt-label">GCash</div>
+              <div class="payment-opt-sub">Online payment</div>
+            </div>
+          </label>
+          <label class="payment-opt" onclick="selectPayment(this, 'maya')">
+            <input type="radio" name="payment" value="maya" />
+            <i class="fa-solid fa-credit-card payment-opt-icon"></i>
+            <div>
+              <div class="payment-opt-label">Maya</div>
+              <div class="payment-opt-sub">Online payment</div>
+            </div>
+          </label>
+          <label class="payment-opt" onclick="selectPayment(this, 'bank')">
+            <input type="radio" name="payment" value="bank" />
+            <i class="fa-solid fa-building-columns payment-opt-icon"></i>
+            <div>
+              <div class="payment-opt-label">Bank Transfer</div>
+              <div class="payment-opt-sub">Direct transfer</div>
+            </div>
+          </label>
+        </div>
+
+        <!-- COD Panel -->
+        <div class="payment-panel show" id="panel-cod">
+          <div class="cod-note">
+            <i class="fa-solid fa-circle-check"></i>
+            <p>
+              Pay in cash when your order arrives. Please prepare the exact
+              amount. Our delivery rider will not carry change.
+            </p>
+          </div>
+        </div>
+
+        <!-- GCash Panel -->
+        <div class="payment-panel" id="panel-gcash">
+          <div class="panel-title">
+            <i class="fa-solid fa-mobile-screen"></i> GCash Payment Details
+          </div>
+          <div class="ewallet-layout">
+            <div class="qr-box">
+              <i class="fa-solid fa-qrcode"></i>
+              <span>Scan QR</span>
+            </div>
+            <div class="ewallet-info">
+              <div class="ewallet-number">0917-123-4567</div>
+              <div class="ewallet-name">Fleur Haven Official</div>
+              <div class="amount-due">
+                <span>Amount to send</span>
+                <strong id="gcash-amount">₱0</strong>
+              </div>
+            </div>
+          </div>
+          <div
+            class="ref-upload-area"
+            id="gcash-upload-area"
+            onclick="document.getElementById('gcash-file').click()"
+          >
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <p>
+              Upload screenshot of your GCash payment<br /><small
+                >PNG, JPG up to 5MB</small
+              >
+            </p>
+            <input
+              type="file"
+              id="gcash-file"
+              accept="image/*"
+              onchange="handleUpload(this, 'gcash')"
+            />
+          </div>
+          <div class="upload-preview" id="gcash-preview">
+            <i class="fa-solid fa-image"></i>
+            <span id="gcash-filename"></span>
+            <button onclick="clearUpload('gcash')">
+              <i class="fa-solid fa-times"></i>
+            </button>
+          </div>
+          <div class="ref-input-row">
+            <label>GCash Reference Number *</label>
+            <input
+              type="text"
+              id="gcash-ref"
+              placeholder="e.g. 1234567890123"
+              maxlength="20"
+            />
+          </div>
+        </div>
+
+        <!-- Maya Panel -->
+        <div class="payment-panel" id="panel-maya">
+          <div class="panel-title">
+            <i class="fa-solid fa-credit-card"></i> Maya Payment Details
+          </div>
+          <div class="ewallet-layout">
+            <div class="qr-box">
+              <i class="fa-solid fa-qrcode"></i>
+              <span>Scan QR</span>
+            </div>
+            <div class="ewallet-info">
+              <div class="ewallet-number">0999-876-5432</div>
+              <div class="ewallet-name">Fleur Haven Official</div>
+              <div class="amount-due">
+                <span>Amount to send</span>
+                <strong id="maya-amount">₱0</strong>
+              </div>
+            </div>
+          </div>
+          <div
+            class="ref-upload-area"
+            id="maya-upload-area"
+            onclick="document.getElementById('maya-file').click()"
+          >
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <p>
+              Upload screenshot of your Maya payment<br /><small
+                >PNG, JPG up to 5MB</small
+              >
+            </p>
+            <input
+              type="file"
+              id="maya-file"
+              accept="image/*"
+              onchange="handleUpload(this, 'maya')"
+            />
+          </div>
+          <div class="upload-preview" id="maya-preview">
+            <i class="fa-solid fa-image"></i>
+            <span id="maya-filename"></span>
+            <button onclick="clearUpload('maya')">
+              <i class="fa-solid fa-times"></i>
+            </button>
+          </div>
+          <div class="ref-input-row">
+            <label>Maya Reference Number *</label>
+            <input
+              type="text"
+              id="maya-ref"
+              placeholder="e.g. MYA-1234567"
+              maxlength="20"
+            />
+          </div>
+        </div>
+
+        <!-- Bank Transfer Panel -->
+        <div class="payment-panel" id="panel-bank">
+          <div class="panel-title">
+            <i class="fa-solid fa-building-columns"></i> Bank Transfer Details
+          </div>
+          <div class="bank-details-grid">
+            <div class="bank-field">
+              <div>
+                <div class="bank-field-label">Bank Name</div>
+                <div class="bank-field-value">BDO Unibank</div>
+              </div>
+              <button class="copy-btn" onclick="copyText('BDO Unibank', this)">
+                Copy
+              </button>
+            </div>
+            <div class="bank-field">
+              <div>
+                <div class="bank-field-label">Account Name</div>
+                <div class="bank-field-value">Fleur Haven Co.</div>
+              </div>
+              <button
+                class="copy-btn"
+                onclick="copyText('Fleur Haven Co.', this)"
+              >
+                Copy
+              </button>
+            </div>
+            <div class="bank-field">
+              <div>
+                <div class="bank-field-label">Account Number</div>
+                <div class="bank-field-value">0012-3456-7890</div>
+              </div>
+              <button class="copy-btn" onclick="copyText('001234567890', this)">
+                Copy
+              </button>
+            </div>
+            <div class="bank-field">
+              <div>
+                <div class="bank-field-label">Amount to Transfer</div>
+                <div class="bank-field-value" id="bank-amount">₱0</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="ref-upload-area"
+            id="bank-upload-area"
+            onclick="document.getElementById('bank-file').click()"
+            style="margin-top: 18px"
+          >
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <p>
+              Upload proof of transfer / deposit slip<br /><small
+                >PNG, JPG, PDF up to 5MB</small
+              >
+            </p>
+            <input
+              type="file"
+              id="bank-file"
+              accept="image/*,.pdf"
+              onchange="handleUpload(this, 'bank')"
+            />
+          </div>
+          <div class="upload-preview" id="bank-preview">
+            <i class="fa-solid fa-file-image"></i>
+            <span id="bank-filename"></span>
+            <button onclick="clearUpload('bank')">
+              <i class="fa-solid fa-times"></i>
+            </button>
+          </div>
+          <div class="ref-input-row">
+            <label>Bank Reference / Transaction Number *</label>
+            <input
+              type="text"
+              id="bank-ref"
+              placeholder="e.g. 20240523-1234567"
+              maxlength="30"
+            />
+          </div>
+        </div>
+
+        <button
+          class="place-order-btn"
+          id="placeOrderBtn"
+          onclick="placeOrder()"
+        >
+          <i class="fa-solid fa-bag-shopping" style="margin-right: 10px"></i>
+          Place Order
+        </button>
+      </div>
+
+      <!-- RIGHT: ORDER SUMMARY -->
+      <div class="order-summary">
+        <div id="summaryItems"></div>
+        <div class="summary-totals">
+          <div class="total-row">
+            <span>Subtotal</span><span id="summarySubtotal">₱0</span>
+          </div>
+          <div class="total-row">
+            <span>Delivery Fee</span><span>₱150.00</span>
+          </div>
+          <div class="total-row grand">
+            <span>Total</span><span id="summaryTotal">₱0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="fleur-data.js"></script>
+    <script src="account-dropdown.js"></script>
+    <script src="cart.js"></script>
+    <script>
+      let selectedPayment = "cod";
+      const DELIVERY_FEE = 150;
+
+      function selectPayment(el, val) {
+        document
+          .querySelectorAll(".payment-opt")
+          .forEach((o) => o.classList.remove("active"));
+        el.classList.add("active");
+        selectedPayment = val;
+
+        // Hide all panels, show selected
+        document
+          .querySelectorAll(".payment-panel")
+          .forEach((p) => p.classList.remove("show"));
+        document.getElementById("panel-" + val).classList.add("show");
+
+        // Update amount displays
+        updateAmountDisplays();
+      }
+
+      function updateAmountDisplays() {
+        const cart = getCart();
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const total = subtotal + DELIVERY_FEE;
+        const fmt = "₱" + total.toLocaleString("en-PH") + ".00";
+        const el1 = document.getElementById("gcash-amount");
+        const el2 = document.getElementById("maya-amount");
+        const el3 = document.getElementById("bank-amount");
+        if (el1) el1.textContent = fmt;
+        if (el2) el2.textContent = fmt;
+        if (el3) el3.textContent = fmt;
+      }
+
+      function handleUpload(input, type) {
+        const file = input.files[0];
+        if (!file) return;
+        const preview = document.getElementById(type + "-preview");
+        const filename = document.getElementById(type + "-filename");
+        filename.textContent = file.name;
+        preview.style.display = "flex";
+        document.getElementById(type + "-upload-area").style.borderColor =
+          "#4caf50";
+      }
+
+      function clearUpload(type) {
+        document.getElementById(type + "-file").value = "";
+        document.getElementById(type + "-preview").style.display = "none";
+        document.getElementById(type + "-filename").textContent = "";
+        document.getElementById(type + "-upload-area").style.borderColor = "";
+      }
+
+      function copyText(text, btn) {
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = "Copied!";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = "Copy";
+            btn.classList.remove("copied");
+          }, 2000);
+        });
+      }
+
+      function renderSummary() {
+        const cart = getCart();
+        const container = document.getElementById("summaryItems");
+        container.innerHTML = "";
+        cart.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "summary-item";
+          div.innerHTML = `
+        <div class="summary-item-img">
+          <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'" />
+          <div class="qty-badge">${item.qty}</div>
+        </div>
+        <span class="summary-item-name">${item.name}</span>
+        <span class="summary-item-price">₱${(item.price * item.qty).toLocaleString("en-PH")}</span>`;
+          container.appendChild(div);
+        });
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        document.getElementById("summarySubtotal").textContent =
+          "₱" + subtotal.toLocaleString("en-PH");
+        document.getElementById("summaryTotal").textContent =
+          "₱" + (subtotal + DELIVERY_FEE).toLocaleString("en-PH");
+        updateAmountDisplays();
+      }
+
+      function validatePaymentFields() {
+        if (selectedPayment === "cod") return true;
+
+        const refInput = document.getElementById(selectedPayment + "-ref");
+        const ref = refInput ? refInput.value.trim() : "";
+
+        if (!ref) {
+          refInput.style.borderColor = "#c62828";
+          refInput.focus();
+          showPaymentError(
+            "Please enter your " +
+              selectedPayment.toUpperCase() +
+              " reference number.",
+          );
+          return false;
+        }
+        refInput.style.borderColor = "";
+        return true;
+      }
+
+      function showPaymentError(msg) {
+        if (typeof fleurToast === "function") {
+          fleurToast(msg, "error", 4000);
+        }
+      }
+
+      function renderStatusTracker(order) {
+        const tracker = document.getElementById("statusTracker");
+        tracker.innerHTML = "";
+        const statuses =
+          typeof ORDER_STATUSES !== "undefined"
+            ? ORDER_STATUSES
+            : ["Order Placed", "Processing", "Out for Delivery", "Delivered"];
+        const currentIndex = statuses.indexOf(order.status);
+        statuses.forEach((step, i) => {
+          const isDone = i < currentIndex;
+          const isActive = i === currentIndex;
+          const stepEl = document.createElement("div");
+          stepEl.className = "status-step";
+          const histEntry = order.statusHistory
+            ? order.statusHistory.find((h) => h.status === step)
+            : null;
+          const timeStr = histEntry
+            ? new Date(histEntry.time).toLocaleTimeString("en-PH", {
+                hour: "2-digit",
+                minute: "2-digit",
+              })
+            : "";
+          stepEl.innerHTML = `
+        <div class="step-line-wrap">
+          <div class="step-dot ${isDone ? "done" : isActive ? "active" : ""}">
+            ${isDone ? '<i class="fa-solid fa-check" style="font-size:8px;"></i>' : ""}
+          </div>
+          ${i < statuses.length - 1 ? `<div class="step-connector ${isDone ? "done" : ""}"></div>` : ""}
+        </div>
+        <div class="step-info">
+          <div class="step-name" style="${isActive ? "font-weight:500;" : isDone ? "" : "color:#bbb;"}">${step}</div>
+          ${timeStr ? `<div class="step-time">${timeStr}</div>` : ""}
+        </div>`;
+          tracker.appendChild(stepEl);
+        });
+      }
+
+      function placeOrder() {
+        const name = document.getElementById("fieldName").value.trim();
+        const phone = document.getElementById("fieldPhone").value.trim();
+        const city = document.getElementById("fieldCity").value.trim();
+        const address = document.getElementById("fieldAddress").value.trim();
+
+        // Validate required fields
+        let hasError = false;
+        [
+          ["fieldName", name],
+          ["fieldPhone", phone],
+          ["fieldCity", city],
+          ["fieldAddress", address],
+        ].forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (!val) {
+            el.classList.add("error");
+            hasError = true;
+          } else el.classList.remove("error");
+        });
+
+        if (hasError) {
+          showPaymentError("Please fill in all required fields marked with *");
+          return;
+        }
+
+        const cart = getCart();
+        if (!cart.length) {
+          showPaymentError("Your cart is empty!");
+          return;
+        }
+
+        // Validate payment-specific fields
+        if (!validatePaymentFields()) return;
+
+        const btn = document.getElementById("placeOrderBtn");
+        btn.disabled = true;
+        btn.innerHTML =
+          '<i class="fa-solid fa-spinner fa-spin" style="margin-right:10px;"></i> Processing...';
+
+        // Simulate brief processing delay for online payments
+        const delay = selectedPayment === "cod" ? 400 : 1200;
+
+        setTimeout(() => {
+          const barangay = document
+            .getElementById("fieldBarangay")
+            .value.trim();
+          const notes = document.getElementById("fieldNotes").value.trim();
+          const refNum =
+            selectedPayment !== "cod"
+              ? document
+                  .getElementById(selectedPayment + "-ref")
+                  ?.value.trim() || ""
+              : "";
+
+          const order =
+            typeof createOrder === "function"
+              ? createOrder(cart, {
+                  name,
+                  phone,
+                  city,
+                  barangay,
+                  address,
+                  notes,
+                  paymentMethod: selectedPayment,
+                  referenceNumber: refNum,
+                })
+              : {
+                  id: "FH-" + Date.now().toString().slice(-6),
+                  status: "Order Placed",
+                  statusHistory: [
+                    { status: "Order Placed", time: new Date().toISOString() },
+                  ],
+                };
+
+          // Save delivery address for next time (if checkbox ticked)
+          try {
+            const chk = document.getElementById("saveAddressChk");
+            if (chk && chk.checked) {
+              const addrData = { phone, city, barangay, address, notes };
+              localStorage.setItem(
+                getAddressStorageKey(),
+                JSON.stringify(addrData),
+              );
+              // Also persist to DB so address survives browser restarts
+              if (typeof saveAddressToDB === "function") {
+                saveAddressToDB(addrData);
+              }
+            }
+          } catch (e) {}
+
+          // Clear cart — local and DB
+          if (typeof dbRemove === "function") {
+            cart.forEach((item) => dbRemove(item.name));
+          }
+          // Also clear via bulk clear API call
+          try {
+            const fd = new FormData();
+            fd.append("action", "clear");
+            fetch("/fleur_haven/api/cart.php", {
+              method: "POST",
+              body: fd,
+              credentials: "same-origin",
+            }).catch(() => {});
+          } catch (e) {}
+          localStorage.removeItem("fleurCart");
+          if (typeof clearLocalCart === "function") clearLocalCart();
+          updateAllBadges();
+
+          // Custom confirm message per payment
+          const messages = {
+            cod: "Thank you! Your order will be delivered and you'll pay upon receipt.",
+            gcash:
+              "Payment received via GCash! Your order is now being prepared.",
+            maya: "Payment received via Maya! Your order is now being prepared.",
+            bank: "Bank transfer noted! We'll verify your payment and process your order shortly.",
+          };
+          document.getElementById("confirmMessage").textContent =
+            messages[selectedPayment] || messages.cod;
+          document.getElementById("confirmOrderId").textContent = order.id;
+          renderStatusTracker(order);
+          document.getElementById("confirmOverlay").classList.add("show");
+
+          btn.disabled = false;
+          btn.innerHTML =
+            '<i class="fa-solid fa-bag-shopping" style="margin-right:10px;"></i> Place Order';
+        }, delay);
+      }
+
+      function getAddressStorageKey() {
+        const user = getLoggedInUser
+          ? getLoggedInUser()
+          : JSON.parse(localStorage.getItem("fleur_user") || "null");
+        if (!user) return "fleur_saved_address_guest";
+        // Use email as the primary key — most unique identifier per account
+        // Fall back to id, never use name alone (names can be shared across accounts)
+        const uid = user.email
+          ? user.email.toLowerCase()
+          : user.id
+            ? String(user.id)
+            : null;
+        if (!uid) return "fleur_saved_address_guest";
+        return `fleur_saved_address_${uid}`;
+      }
+
+      function applySavedAddress() {
+        try {
+          const saved = JSON.parse(
+            localStorage.getItem(getAddressStorageKey()) || "null",
+          );
+          if (!saved) return;
+          if (saved.phone)
+            document.getElementById("fieldPhone").value = saved.phone;
+          if (saved.city)
+            document.getElementById("fieldCity").value = saved.city;
+          if (saved.barangay)
+            document.getElementById("fieldBarangay").value = saved.barangay;
+          if (saved.address)
+            document.getElementById("fieldAddress").value = saved.address;
+          if (saved.notes)
+            document.getElementById("fieldNotes").value = saved.notes;
+          // Remove error styling
+          ["fieldPhone", "fieldCity", "fieldAddress"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove("error");
+          });
+        } catch (e) {}
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderSummary();
+        const user = getLoggedInUser();
+        if (user) {
+          document.getElementById("fieldName").value = user.name || "";
+          // Pre-fill saved address
+          try {
+            const saved = JSON.parse(
+              localStorage.getItem(getAddressStorageKey()) || "null",
+            );
+            if (saved) {
+              if (saved.phone)
+                document.getElementById("fieldPhone").value = saved.phone;
+              if (saved.city)
+                document.getElementById("fieldCity").value = saved.city;
+              if (saved.barangay)
+                document.getElementById("fieldBarangay").value = saved.barangay;
+              if (saved.address)
+                document.getElementById("fieldAddress").value = saved.address;
+              if (saved.notes)
+                document.getElementById("fieldNotes").value = saved.notes;
+
+              // Show saved address banner
+              const banner = document.getElementById("savedAddrBanner");
+              const preview = document.getElementById("savedAddrPreview");
+              if (banner && preview) {
+                const parts = [
+                  saved.address,
+                  saved.barangay,
+                  saved.city,
+                ].filter(Boolean);
+                preview.textContent = parts.join(", ");
+                banner.style.display = "flex";
+              }
+            }
+          } catch (e) {}
+        }
+        // Remove error styling on input
+        document.querySelectorAll(".form-group input").forEach((inp) => {
+          inp.addEventListener("input", () => inp.classList.remove("error"));
+        });
+      });
+    </script>
+
+    <script>
+      function showValidationMessage(message) {
+        alert(message);
+      }
+
+      function allowLettersOnly(input, message) {
+        input.addEventListener("input", function () {
+          const cleaned = this.value.replace(/[^a-zA-Z\s]/g, "");
+          if (cleaned !== this.value) {
+            this.value = cleaned;
+            showValidationMessage(message || "Invalid input. Letters only.");
+          }
+        });
+      }
+
+      function validatePhoneInput(input) {
+        input.addEventListener("input", function () {
+          let cleaned = this.value.replace(/\D/g, "");
+          if (cleaned !== this.value) {
+            showValidationMessage("Phone number should contain numbers only.");
+          }
+          if (cleaned.length > 11) {
+            cleaned = cleaned.slice(0, 11);
+            showValidationMessage(
+              "Phone number must be exactly 11 digits only.",
+            );
+          }
+          this.value = cleaned;
+        });
+
+        input.addEventListener("blur", function () {
+          if (this.value && this.value.length !== 11) {
+            showValidationMessage(
+              "Phone number must contain exactly 11 digits.",
+            );
+          }
+        });
+      }
+
+      function validateEmailInput(input) {
+        input.addEventListener("blur", function () {
+          const value = this.value.trim();
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (value && !emailPattern.test(value)) {
+            showValidationMessage("Please enter a valid email address.");
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        ["signupFirst", "signupLast", "firstName"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el)
+            allowLettersOnly(
+              el,
+              "Invalid input. Names should contain letters only.",
+            );
+        });
+
+        ["signupPhone", "addrPhone", "fieldPhone"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) validatePhoneInput(el);
+        });
+
+        ["signupEmail", "fieldEmail", "email"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) validateEmailInput(el);
+        });
+      });
+    </script>
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const navbar = document.getElementById("navbar");
+
+      hamburger.addEventListener("click", () => {
+        navbar.classList.toggle("open");
+        hamburger.classList.toggle("fa-bars");
+        hamburger.classList.toggle("fa-xmark");
+      });
+
+      // Optional: close navbar when a link is clicked
+      navbar.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navbar.classList.remove("open");
+        });
+      });
+    </script>
+  </body>
+</html>

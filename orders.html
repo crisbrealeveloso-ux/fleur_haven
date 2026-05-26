@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders — FLEUR HAVEN</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #f7f5f0;
+        font-family: "Jost", sans-serif;
+      }
+
+      .orders-wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 60px 24px 80px;
+      }
+      .orders-header {
+        margin-bottom: 40px;
+      }
+      .orders-header h2 {
+        font-family: "Jost", sans-serif;
+        font-size: 30px;
+        font-weight: 100;
+        color: #1a1a1a;
+        margin-bottom: 6px;
+      }
+      .orders-header p {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #8a7e6e;
+      }
+
+      .order-card {
+        background: #fcfbf7;
+        border: 1px solid #eae8e2;
+        border-radius: 14px;
+        margin-bottom: 24px;
+        overflow: hidden;
+      }
+      .order-card-head {
+        padding: 20px 24px;
+        border-bottom: 1px solid #eae8e2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .order-id {
+        font-size: 13px;
+        font-weight: 500;
+        color: #1a1a1a;
+        letter-spacing: 1px;
+      }
+      .order-date {
+        font-size: 12px;
+        color: #aaa;
+        font-weight: 300;
+      }
+      .status-pill {
+        padding: 5px 14px;
+        border-radius: 100px;
+        font-size: 11px;
+        letter-spacing: 1px;
+        font-weight: 500;
+      }
+      .status-pill.placed {
+        background: #f0f0f0;
+        color: #555;
+      }
+      .status-pill.confirmed {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+      .status-pill.preparing {
+        background: #fff3e0;
+        color: #e65100;
+      }
+      .status-pill.delivery {
+        background: #e3f2fd;
+        color: #1565c0;
+      }
+      .status-pill.delivered {
+        background: #1a1a1a;
+        color: #fcfbf7;
+      }
+
+      .order-card-body {
+        padding: 20px 24px;
+      }
+
+      .order-items-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .order-thumb {
+        width: 56px;
+        height: 56px;
+        border-radius: 8px;
+        background: #e6e4de;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .order-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .order-item-detail {
+        flex: 1;
+        min-width: 200px;
+      }
+      .order-item-detail h5 {
+        font-size: 13px;
+        font-weight: 400;
+        color: #1a1a1a;
+        margin-bottom: 3px;
+      }
+      .order-item-detail span {
+        font-size: 12px;
+        color: #888;
+        font-weight: 300;
+      }
+
+      .order-address {
+        font-size: 12px;
+        color: #888;
+        font-weight: 300;
+        line-height: 1.6;
+        padding: 12px 0;
+        border-top: 1px solid #f0efeb;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      .order-address i {
+        color: #ccc;
+        margin-top: 2px;
+      }
+
+      /* STATUS TRACKER */
+      .status-tracker {
+        display: flex;
+        align-items: flex-start;
+        gap: 0;
+        padding: 16px 0;
+        overflow-x: auto;
+      }
+      .tracker-step {
+        flex: 1;
+        min-width: 100px;
+        text-align: center;
+        position: relative;
+      }
+      .tracker-step::before {
+        content: "";
+        position: absolute;
+        top: 14px;
+        left: 50%;
+        width: 100%;
+        height: 2px;
+        background: #e0ddd7;
+      }
+      .tracker-step:last-child::before {
+        display: none;
+      }
+      .tracker-step.done::before {
+        background: #1a1a1a;
+      }
+
+      .tracker-dot {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #e0ddd7;
+        border: 2px solid #e0ddd7;
+        margin: 0 auto 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        color: #888;
+        position: relative;
+        z-index: 1;
+      }
+      .tracker-dot.done {
+        background: #1a1a1a;
+        border-color: #1a1a1a;
+        color: #fff;
+      }
+      .tracker-dot.active {
+        background: #fff;
+        border-color: #1a1a1a;
+        color: #1a1a1a;
+      }
+
+      .tracker-label {
+        font-size: 10px;
+        color: #aaa;
+        letter-spacing: 0.5px;
+        line-height: 1.4;
+      }
+      .tracker-label.active {
+        color: #1a1a1a;
+        font-weight: 500;
+      }
+
+      /* REVIEW SECTION */
+      .review-section {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid #f0efeb;
+      }
+      .review-section h4 {
+        font-size: 13px;
+        font-weight: 500;
+        color: #1a1a1a;
+        margin-bottom: 12px;
+      }
+      .star-select {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .star-select i {
+        font-size: 22px;
+        color: #ddd;
+        cursor: pointer;
+        transition: color 0.15s;
+      }
+      .star-select i.active {
+        color: #f4b942;
+      }
+
+      .review-input {
+        width: 100%;
+        padding: 12px 14px;
+        background: #f7f5f0;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: "Jost", sans-serif;
+        font-size: 13px;
+        color: #1a1a1a;
+        resize: none;
+        height: 80px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .review-input:focus {
+        border-color: #1a1a1a;
+      }
+      .submit-review-btn {
+        margin-top: 10px;
+        padding: 12px 24px;
+        background: #1a1a1a;
+        color: #fcfbf7;
+        border: none;
+        border-radius: 8px;
+        font-family: "Jost", sans-serif;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .submit-review-btn:hover {
+        background: #8a7e6e;
+      }
+
+      .reviewed-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #e8f5e9;
+        color: #2e7d32;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 400;
+      }
+
+      .empty-orders {
+        text-align: center;
+        padding: 80px 24px;
+      }
+      .empty-orders i {
+        font-size: 48px;
+        color: #d5cfc5;
+        margin-bottom: 20px;
+      }
+      .empty-orders h3 {
+        font-family: "Jost", sans-serif;
+        font-size: 28px;
+        font-weight: 300;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+      }
+      .empty-orders p {
+        font-size: 13px;
+        color: #888;
+        font-weight: 300;
+        margin-bottom: 24px;
+      }
+      .empty-orders a {
+        padding: 14px 28px;
+        background: #1a1a1a;
+        color: #fcfbf7;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .order-total-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: #1a1a1a;
+        padding: 10px 0 0;
+        font-weight: 500;
+      }
+      /* Mark as Received button */
+      .mark-received-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        margin-top: 16px;
+        padding: 14px 20px;
+        background: #1a1a1a;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-family: "Jost", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          background 0.25s,
+          transform 0.15s;
+      }
+      .mark-received-btn:hover {
+        background: #3a3a3a;
+        transform: translateY(-1px);
+      }
+      .mark-received-btn:active {
+        transform: translateY(0);
+      }
+      .received-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        padding: 12px 16px;
+        background: #f0faf0;
+        border: 1px solid #c8e6c9;
+        border-radius: 10px;
+        font-family: "Jost", sans-serif;
+        font-size: 13px;
+        color: #2e7d32;
+
+        @media (max-width: 799px) {
+          /* ── ORDERS WRAP ── */
+          .orders-wrap {
+            padding: 36px 16px 60px;
+          }
+          .orders-header {
+            margin-bottom: 28px;
+          }
+          .orders-header h2 {
+            font-size: 24px;
+          }
+
+          /* ── ORDER CARD ── */
+          .order-card {
+            border-radius: 10px;
+            margin-bottom: 16px;
+          }
+          .order-card-head {
+            padding: 14px 16px;
+            gap: 8px;
+          }
+          .order-id {
+            font-size: 12px;
+          }
+          .order-date {
+            font-size: 11px;
+          }
+
+          /* ── ORDER BODY ── */
+          .order-card-body {
+            padding: 14px 16px;
+          }
+          .order-items-row {
+            gap: 10px;
+            margin-bottom: 12px;
+          }
+          .order-thumb {
+            width: 48px;
+            height: 48px;
+          }
+          .order-item-detail {
+            min-width: unset;
+          }
+          .order-item-detail h5 {
+            font-size: 12px;
+          }
+          .order-item-detail span {
+            font-size: 11px;
+          }
+          .order-address {
+            font-size: 11px;
+            padding: 10px 0;
+          }
+          .order-total-row {
+            font-size: 12px;
+          }
+
+          /* ── STATUS TRACKER ── */
+          .status-tracker {
+            padding: 12px 0;
+            gap: 0;
+          }
+          .tracker-step {
+            min-width: 60px;
+          }
+          .tracker-dot {
+            width: 22px;
+            height: 22px;
+            font-size: 9px;
+            margin-bottom: 6px;
+          }
+          .tracker-step::before {
+            top: 11px; /* re-center line with smaller dot */
+          }
+          .tracker-label {
+            font-size: 9px;
+            letter-spacing: 0;
+          }
+
+          /* ── REVIEW SECTION ── */
+          .review-section {
+            margin-top: 12px;
+            padding-top: 12px;
+          }
+          .star-select i {
+            font-size: 20px;
+          }
+          .submit-review-btn {
+            width: 100%;
+            padding: 14px;
+            text-align: center;
+          }
+
+          /* ── MARK AS RECEIVED ── */
+          .mark-received-btn {
+            font-size: 12px;
+            padding: 13px 16px;
+            letter-spacing: 1px;
+          }
+
+          /* ── EMPTY STATE ── */
+          .empty-orders {
+            padding: 60px 16px;
+          }
+          .empty-orders i {
+            font-size: 40px;
+          }
+          .empty-orders h3 {
+            font-size: 22px;
+          }
+          .empty-orders a {
+            padding: 13px 22px;
+            font-size: 11px;
+          }
+          #navbar {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: auto;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            background: #fcfbf7;
+            z-index: 999;
+
+            transform: translateY(-110%);
+            visibility: hidden;
+
+            margin: 0;
+            padding: 20px 0;
+          }
+
+          #navbar.open {
+            transform: translateY(0);
+            visibility: visible;
+          }
+          /* ── TOAST NOTIFICATION ── */
+          .toast-container {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+          }
+
+          .toast {
+            background: #1a1a1a;
+            color: #fcfbf7;
+            padding: 14px 18px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 260px;
+            max-width: 340px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+            pointer-events: all;
+            position: relative;
+            overflow: hidden;
+            animation: toastIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+          }
+
+          .toast.removing {
+            animation: toastOut 0.28s ease forwards;
+          }
+
+          @keyframes toastIn {
+            from {
+              opacity: 0;
+              transform: translateY(16px) scale(0.95);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0) scale(1);
+            }
+          }
+          @keyframes toastOut {
+            from {
+              opacity: 1;
+              transform: translateY(0) scale(1);
+            }
+            to {
+              opacity: 0;
+              transform: translateY(10px) scale(0.95);
+            }
+          }
+
+          .toast-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: #fcfbf7;
+          }
+          .toast.success .toast-icon {
+            background: rgba(46, 125, 50, 0.35);
+            color: #81c784;
+          }
+          .toast.error .toast-icon {
+            background: rgba(198, 40, 40, 0.3);
+            color: #ef9a9a;
+          }
+          .toast.info .toast-icon {
+            background: rgba(21, 101, 192, 0.3);
+            color: #90caf9;
+          }
+
+          .toast-body {
+            flex: 1;
+            min-width: 0;
+          }
+          .toast-title {
+            font-family: "Jost", sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            color: #fcfbf7;
+            letter-spacing: 0.3px;
+            margin-bottom: 2px;
+          }
+          .toast-message {
+            font-family: "Jost", sans-serif;
+            font-size: 11px;
+            font-weight: 300;
+            color: rgba(252, 251, 247, 0.6);
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+          .toast-close {
+            background: none;
+            border: none;
+            color: rgba(252, 251, 247, 0.35);
+            font-size: 14px;
+            cursor: pointer;
+            padding: 2px;
+            flex-shrink: 0;
+            transition: color 0.2s;
+            line-height: 1;
+          }
+          .toast-close:hover {
+            color: #fcfbf7;
+          }
+
+          .toast-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 0 0 12px 12px;
+            animation: toastProgress linear forwards;
+          }
+          @keyframes toastProgress {
+            from {
+              width: 100%;
+            }
+            to {
+              width: 0%;
+            }
+          }
+
+          @media (max-width: 799px) {
+            .toast-container {
+              bottom: 16px;
+              right: 16px;
+              left: 16px;
+            }
+            .toast {
+              min-width: unset;
+              max-width: 100%;
+            }
+          }
+        }
+      }
+    </style>
+    <script src="toast.js"></script>
+  </head>
+  <body>
+    <!--HEADER-->
+    <section id="Header">
+      <a href="#"><img src="IMAGES/Logo/Logo.png" class="Logo" /></a>
+      <div class="header-icons">
+        <div class="account-dropdown-wrap" id="accountDropdownWrap">
+          <a href="Account.html" class="account-icon" id="accountDropdownBtn">
+            <i class="fa-solid fa-user"></i>
+          </a>
+          <div class="account-dropdown-panel" id="accountDropdownPanel"></div>
+        </div>
+        <a href="Cart.html" class="bag-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </a>
+        <!-- Hamburger moved here -->
+        <i id="hamburger" class="fas fa-bars"></i>
+      </div>
+      <div>
+        <ul id="navbar">
+          <li><a class="active" href="index.html">HOME</a></li>
+          <li><a href="Shop.html">SHOP</a></li>
+          <li><a href="About.html">ABOUT</a></li>
+          <li><a href="Contact.html">CONTACT</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="orders-wrap">
+      <div id="ordersContainer"></div>
+    </div>
+
+    <script src="fleur-data.js"></script>
+    <script src="account-dropdown.js"></script>
+    <script src="cart.js"></script>
+    <script>
+      const TRACKER_LABELS = [
+        "Placed",
+        "Confirmed",
+        "Preparing",
+        "Out for Delivery",
+        "Delivered",
+      ];
+      const TRACKER_ICONS = [
+        "fa-bag-shopping",
+        "fa-check",
+        "fa-scissors",
+        "fa-truck",
+        "fa-house",
+      ];
+
+      function renderOrders() {
+        const container = document.getElementById("ordersContainer");
+        const orders = getOrders(); // Show all orders (no user filter for simplicity)
+
+        if (!orders.length) {
+          container.innerHTML = `
+        <div class="empty-orders">
+          <i class="fa-regular fa-heart"></i>
+          <h3>No orders yet</h3>
+          <p>Your order history will appear here after your first purchase.</p>
+          <a href="Shop.html">Start Shopping</a>
+        </div>`;
+          return;
+        }
+
+        container.innerHTML = "";
+        orders.forEach((order) => {
+          const card = document.createElement("div");
+          card.className = "order-card";
+          card.id = "order-" + order.id;
+
+          const dateStr = new Date(order.date).toLocaleDateString("en-PH", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
+          const statusClass =
+            {
+              "Order Placed": "placed",
+              "Payment Confirmed": "confirmed",
+              "Preparing Your Bouquet": "preparing",
+              "Out for Delivery": "delivery",
+              Delivered: "delivered",
+            }[order.status] || "placed";
+
+          const currentIdx = ORDER_STATUSES.indexOf(order.status);
+
+          // Build items HTML
+          const itemsHtml = order.items
+            .map(
+              (item) => `
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
+          <div class="order-thumb"><img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'" /></div>
+          <div class="order-item-detail">
+            <h5>${item.name}</h5>
+            <span>Qty: ${item.qty} · ₱${(item.price * item.qty).toLocaleString("en-PH")}</span>
+          </div>
+        </div>
+      `,
+            )
+            .join("");
+
+          // Build tracker HTML
+          const trackerHtml = ORDER_STATUSES.map((step, i) => {
+            const isDone = i < currentIdx;
+            const isActive = i === currentIdx;
+            return `
+          <div class="tracker-step ${isDone ? "done" : ""}">
+            <div class="tracker-dot ${isDone ? "done" : isActive ? "active" : ""}">
+              ${isDone ? '<i class="fa-solid fa-check" style="font-size:9px;"></i>' : `<i class="fa-solid ${TRACKER_ICONS[i]}" style="font-size:9px;"></i>`}
+            </div>
+            <div class="tracker-label ${isActive ? "active" : ""}">${TRACKER_LABELS[i]}</div>
+          </div>`;
+          }).join("");
+
+          // Review section — one form per product
+          let reviewHtml = "";
+          if (order.status === "Delivered") {
+            const reviewedItems = order.reviewedItems || {};
+            const reviewForms = order.items
+              .map((item) => {
+                const itemKey = order.id + "__" + item.name;
+                if (reviewedItems[item.name]) {
+                  return `
+              <div class="review-item-block" style="margin-bottom:12px;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                  <div class="order-thumb" style="width:36px;height:36px;flex-shrink:0;"><img src="${item.img}" alt="" onerror="this.style.display='none'"/></div>
+                  <span style="font-size:13px;color:#1a1a1a;">${item.name}</span>
+                </div>
+                <div class="reviewed-badge">
+                  <i class="fa-solid fa-star" style="color:#f4b942;"></i>
+                  Rated ${reviewedItems[item.name].rating}/5 — Thank you!
+                </div>
+              </div>`;
+                } else {
+                  return `
+              <div class="review-item-block" style="margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #f0efeb;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                  <div class="order-thumb" style="width:36px;height:36px;flex-shrink:0;"><img src="${item.img}" alt="" onerror="this.style.display='none'"/></div>
+                  <span style="font-size:13px;font-weight:400;color:#1a1a1a;">${item.name}</span>
+                </div>
+                <div class="star-select" id="stars-${itemKey.replace(/[^a-z0-9]/gi, "_")}">
+                  ${[1, 2, 3, 4, 5].map((n) => `<i class="fa-solid fa-star" data-val="${n}" onclick="setRatingItem('${itemKey}',${n})"></i>`).join("")}
+                </div>
+                <textarea class="review-input" id="reviewText-${itemKey.replace(/[^a-z0-9]/gi, "_")}" placeholder="Share your experience with ${item.name}..."></textarea>
+                <br>
+                <button class="submit-review-btn" onclick="submitItemReview('${order.id}','${item.name}','${order.customer}')">
+                  Submit Review
+                </button>
+              </div>`;
+                }
+              })
+              .join("");
+
+            const allReviewed = order.items.every(
+              (item) => reviewedItems[item.name],
+            );
+            reviewHtml = `
+          <div class="review-section">
+            <h4><i class="fa-regular fa-star" style="margin-right:6px;color:#f4b942;"></i>${allReviewed ? "Reviews Submitted" : "How was your order?"}</h4>
+            ${reviewForms}
+          </div>`;
+          }
+
+          card.innerHTML = `
+        <div class="order-card-head">
+          <div>
+            <div class="order-id">Order #${order.id}</div>
+            <div class="order-date">${dateStr} · ${order.paymentMethod?.toUpperCase() || "COD"}</div>
+          </div>
+          <span class="status-pill ${statusClass}">${order.status}</span>
+        </div>
+        <div class="order-card-body">
+          ${itemsHtml}
+          <div class="order-address">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>${order.address}, Brgy. ${order.barangay}, ${order.city}<br>${order.phone}</div>
+          </div>
+          <div class="status-tracker">${trackerHtml}</div>
+          <div class="order-total-row"><span>Total Paid</span><span>₱${(order.total + 150).toLocaleString("en-PH")}</span></div>
+          ${
+            order.status === "Out for Delivery"
+              ? `
+            <button class="mark-received-btn" onclick="markOrderReceived('${order.id}')">
+              <i class="fa-solid fa-house-circle-check"></i> I Received My Order
+            </button>`
+              : ""
+          }
+          ${order.status === "Delivered" && !order.selfConfirmed ? "" : ""}
+          ${reviewHtml}
+        </div>
+      `;
+
+          container.appendChild(card);
+        });
+      }
+
+      function markOrderReceived(orderId) {
+        if (!confirm("Confirm that you have received your order?")) return;
+        const orders = getAllOrders();
+        const order = orders.find((o) => o.id === orderId);
+        if (!order) return;
+        order.status = "Delivered";
+        order.selfConfirmed = true;
+        if (!order.statusHistory) order.statusHistory = [];
+        order.statusHistory.push({
+          status: "Delivered",
+          time: new Date().toISOString(),
+        });
+        saveOrders(orders);
+        renderOrders();
+        // Show toast
+        fleurToast("Order marked as received! Thank you 🌸", "success", 3500);
+      }
+
+      let itemRatings = {};
+
+      function setRatingItem(itemKey, val) {
+        itemRatings[itemKey] = val;
+        const safeKey = itemKey.replace(/[^a-z0-9]/gi, "_");
+        const stars = document.querySelectorAll(`#stars-${safeKey} i`);
+        stars.forEach((s, i) => s.classList.toggle("active", i < val));
+      }
+
+      function submitItemReview(orderId, productName, customer) {
+        const itemKey = orderId + "__" + productName;
+        const rating = itemRatings[itemKey];
+        if (!rating) {
+          fleurToast(
+            "Please select a star rating for " + productName + ".",
+            "warning",
+          );
+          return;
+        }
+        const safeKey = itemKey.replace(/[^a-z0-9]/gi, "_");
+        const comment = document
+          .getElementById("reviewText-" + safeKey)
+          .value.trim();
+        if (!comment) {
+          fleurToast(
+            "Please write a short review for " + productName + ".",
+            "warning",
+          );
+          return;
+        }
+
+        // Save the review to the product
+        addReview(productName, customer, rating, comment, orderId);
+
+        // Mark only this item as reviewed on the order
+        const orders = getAllOrders();
+        const order = orders.find((o) => o.id === orderId);
+        if (order) {
+          if (!order.reviewedItems) order.reviewedItems = {};
+          order.reviewedItems[productName] = { rating, comment };
+          // If all items reviewed, mark order-level review too
+          if (order.items.every((item) => order.reviewedItems[item.name])) {
+            order.review = { rating, productName };
+          }
+          saveOrders(orders);
+        }
+
+        renderOrders();
+        fleurToast("Review submitted! Thank you 🌸", "success", 3000);
+      }
+
+      document.addEventListener("DOMContentLoaded", async function () {
+        // Sync orders from DB first so data survives restarts
+        if (typeof syncOrdersFromDB === "function") {
+          await syncOrdersFromDB();
+        }
+        renderOrders();
+      });
+    </script>
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const navbar = document.getElementById("navbar");
+
+      hamburger.addEventListener("click", () => {
+        navbar.classList.toggle("open");
+        hamburger.classList.toggle("fa-bars");
+        hamburger.classList.toggle("fa-xmark");
+      });
+
+      // Optional: close navbar when a link is clicked
+      navbar.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navbar.classList.remove("open");
+        });
+      });
+    </script>
+  </body>
+</html>
